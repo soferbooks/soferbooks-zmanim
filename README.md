@@ -9,8 +9,10 @@ Halachic times (zmanim) from full-precision astronomy, in JavaScript (Node 18+ a
   pressure (monthly averages blended day by day, or the day's forecast), checked against 2,209 sunrises that people watched and timed. A ray tracer for full air profiles
   is included.
 - **Degrees measured below the true horizon**, so the morning's local air moves sunrise but not dawn.
-- **Visible sunrise and sunset** over the real terrain (USGS 3DEP in the US, GEDTM30 elsewhere), in the manner of Chai
-  Tables: the earliest sunrise and the latest sunset from the high points within a techum.
+- **Visible sunrise and sunset** over the real terrain out to 150 km (USGS 3DEP in the US, GEDTM30 elsewhere; or, with
+  `terrain: 'royzmanim'`, each high point's horizon from Zemaneh Yosef's horizon server, whose national lidar and
+  bare-earth models leave out city buildings), in the manner of Chai Tables: the earliest sunrise and the latest sunset
+  from the high points within a techum.
 - **Also:** both ways of counting midday and midnight; Erev Pesach's last times to eat and to burn chametz; the 10th
   hour before Shabbat and Yom Tov; the traditional molad and the Birkat HaL'vanah window (3 or 7 days, half the month or 15
   days).
@@ -74,7 +76,7 @@ npm test
 | `compare-horizons.js` | NASA JPL Horizons, the Sun every 5 days 2026–29 | within 0.12″ |
 | `compare-usno.js` | US Naval Observatory sunrise / sunset tables | within USNO's rounding |
 | `compare-roy.js` | Zemaneh Yosef's formulas (via KosherJava), 7 places, a whole year | within 4.2 s |
-| `compare-observations.js` | 2,209 observed sunrises (Rabbi Chaim Keller's collection) | mean 1.2 s, rms 14.0 s |
+| `compare-observations.js` | 2,209 observed sunrises (Rabbi Chaim Keller's collection) | mean 2.9 s, rms 12.6 s |
 | `moon.test.js` | JPL Horizons new moons and lunar positions; the nearest new moon from any moment; moonrise / moonset on the clock date | within 6 s / 0.002° |
 | `check.test.js` | bad input throws; a failed terrain download is an error, not the sea | 21 checks |
 | `raytrace.test.js` | Starlink PAL's refraction integration | within 1.9″ |
@@ -87,7 +89,8 @@ redistributed here. Without internet on that first run it reports "skipped".
 
 - **Rav Yaakov Hillel** and **Luach Ahavat Shalom** (Yeshivat Ahavat Shalom, Jerusalem); the calculation chapters and
   appendices by **Rabbi Daniel Aharon Glauberman**, including the lit top corner of the crescent for Birkat HaLevanah.
-- **Chacham Ovadia Yosef**'s zmanim as computed by **Zemaneh Yosef** (royzmanim.com).
+- **Chacham Ovadia Yosef**'s zmanim as computed by **Zemaneh Yosef** (royzmanim.com); **Maor Naim**'s horizon server
+  (zemaneh-shamayim) for the terrain horizons, and his comparison notes.
 - **astronomia** (MIT; Jean Meeus, *Astronomical Algorithms*; VSOP87 by IMCCE), **Astronomy Engine** (MIT, Donald Cross),
   **geotiff.js** (MIT); **KosherJava / kosher-zmanim** (LGPL-3.0) in the tests only.
 - **NASA JPL Horizons**, the **US Naval Observatory**, **USGS 3DEP**, **GEDTM30** (OpenGeoHub, CC BY 4.0), **Copernicus

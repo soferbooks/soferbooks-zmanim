@@ -10,7 +10,8 @@ The tests below were run on the first 656 of them (Rav Druk 1993–96 only). On 
 were added. On all 2,209 the kept method gives mean 3.7 s, rms 16.3 s (Rav Druk 4.4 / 17.0, R' Golan 0.4 / 10.9, Rav
 Zuriel −4.1 / 11.2); standard fixed refraction gives 23.3 / 29.7. On 2026-11-20 the skyline was extended from 60 to
 100 km (below): the kept method now gives mean 1.2 s, rms 14.0 s (Rav Druk 1.6 / 14.4, R' Golan 0.3 / 10.8, Rav Zuriel
-−4.1 / 11.2). The comparisons between methods below were not redone.
+−4.1 / 11.2). On 2026-11-29 it was extended to 150 km, with the same scores at these sites (below). The comparisons
+between methods below were not redone.
 
 "Mean" is the average of observed − computed (positive: the Sun was seen later than computed); "rms" is the typical
 size of the error, including the day-to-day scatter.
@@ -25,6 +26,9 @@ size of the error, including the day-to-day scatter.
 | Dawn and nightfall in degrees measured **below the true horizon** | — | — | Twilight light comes from rays that skim the Earth far away and high above the local air, so the morning's local refraction should not move dawn. Measuring below the day's own rise point would. |
 | Over the sea, the horizon's dip from the **standard bending of light, with no temperature term** (1.80′ × √height in metres) | — | — | What today's nautical tables use (the Nautical Almanac and Bowditch: 1.76′ × √h, less than a second of sunrise apart at ordinary heights). A correction for the water's temperature was tested and not adopted (below). |
 | The skyline searched to **100 km**, full resolution to 60 km and the maps' 4″ overview beyond (2026-11-20, below) | 1.2 s | 14.0 s | Was 60 km (3.7 s / 16.3 s). Rav Druk's Moab skyline has peaks 60–76 km away. The 4″ blocks are already in the phone's download for Rabbi Diskin's far horizon, so the download does not grow. |
+| The skyline searched to **150 km** (2026-11-29, below) | 1.2 s | 14.0 s | Higher ranges farther off: Jabal al-Druze 119 km from Tzfat, San Gorgonio 140 km from Los Angeles put those sunrises up to 2 min early at 100 km. |
+| With no weather data, the visible sunrise takes **standard air at the eye's height**, not the sea-level 34.48′ (2026-11-29) | — | — | Standard refraction on the 2,209: mean +8.2 s, rms 17.9 s (was about +21 s / 27 s). |
+| Each high point's near skyline from **Zemaneh Yosef's horizon server** in the app (2026-11-29, below) | — | — | Bare earth without city buildings; same far horizon at the observation sites (within 0.7 s). |
 | The new moon from Meeus' full lunar theory (astronomia) | — | — | Within 6 s of JPL Horizons; Astronomy Engine's new-moon search was 31–42 s late. Astronomy Engine is still used for moonrise and moonset, where its Moon agrees with JPL to 0.002°. |
 
 ## Kept since 2026-11-20: how far the skyline reaches
@@ -65,6 +69,80 @@ Diskin's far horizon), so the skyline now reads full resolution to 60 km and tha
 
 The overview averages the ground, so where it differs the sunrise comes a little earlier (up to 3 s). With "Far
 mountains in full detail" on, the app reads full resolution to 100 km as well.
+
+## Kept since 2026-11-29: comparison with Zemaneh Yosef's horizon server
+
+Maor Naim opened his zmanim-sky-server to us (hanetz.royzmanim.com/selfhost/v1; any use of the results allowed). His
+horizons at 15 points (Israel, the US, Paris) were run through our calculator next to our own skylines from the same spot
+and eye height, every day of 2027.
+
+- **Reach.** Ours stopped at 100 km. From Tzfat the sunrise at about 105° is hidden by Jabal al-Druze 119 km away, from
+  Los Angeles at about 87° by San Gorgonio and San Jacinto 135–143 km away: our sunrises were up to 129 s and 132 s
+  early. With 150 km (4″ beyond 60 km) against his horizon: Tzfat 45.7 → 7.9 s rms, Los Angeles 22.6 → 3.6 s; Keller's
+  three sites and Jerusalem unchanged (0.0 s). Kept: `MAX_KM` and `FAR_MAX_KM` 150. Our own skyline then downloads
+  43 MB at Great Neck instead of 35 MB.
+- **City terrain.** GEDTM30 keeps buildings in dense cities: Paris 15 m above IGN's lidar at the Hôtel de Ville (ridges
+  within 10 km +4 m), Bnei Brak equal to Copernicus's roof-and-tree surface where his FathomDEM is 4.6 m lower. A ridge
+  1–2 km away inside the city then put sunsets 35–60 s early in Bnei Brak and Jerusalem and minutes early in Paris. His
+  heights are within 0.1–0.2 m of IGN's and the USGS's point services; ours 0.3–0.7 m in the US. Kept: the app asks his
+  server for each high point's near skyline (`terrain: 'royzmanim'`, `src/terrain/royhorizon.js`), our own skyline when
+  it fails; the far skylines (from 38.4 km) stay ours, as the server ignores at most the nearest 20 km. The app's
+  download for Great Neck: 16.5 MB, against 44 MB with our own skylines to 150 km.
+- **Refraction with no weather data.** Ours used 34.48′ at any height; his scales it for height. Kept: standard air at
+  the eye's height (`standardAirAt`), which agrees with his published standard-refraction scores within 1–2 s.
+- **Not adopted:** van der Werf's exponents (T^−1.68, P^1.09) for our formula: 13.5 s rms on the 2,209 against 14.0 s,
+  but the mean moved to −3.2 s and R' Golan and Rav Zuriel got worse. His GFS climatology air at the observer, in our
+  tracer: 14.4 s rms against our normals' 14.0 s (8 s late at Bnei Brak).
+
+## 2026-11-29: Zemaneh Yosef's own calculator on the same sunrises
+
+His validator (royzmanimwebsite `_denoDebug/validateSunrise.mjs`; he allowed any use of his code) was run on Keller's
+2,209 sunrises: over his horizons, and over our skylines at the same points. Each run used six kinds of air. Observed −
+computed, mean / rms (s), at Keller's points:
+
+| Air (sunrise) | Druk: his tracer | Druk: ours | Golan: his | Golan: ours | Zuriel: his | Zuriel: ours |
+|---|---|---|---|---|---|---|
+| Keller's monthly minimum, traced, + Keller & Hall's rule | −1.1 / 12.3 | +1.3 / 12.3 | −2.8 / 10.0 | −1.5 / 9.4 | −6.9 / 12.5 | −6.7 / 12.3 |
+| the same, without the rule | −4.7 / 14.7 | −2.3 / 13.7 | −4.1 / 11.5 | −3.2 / 10.9 | −6.9 / 12.5 | −6.7 / 12.3 |
+
+- **The tracers agree** to within 0.5 s rms on the same air.
+- **The terrain agrees inside his calculator too**: our skyline scores within 0.1 s of his horizon at all three points.
+- **His better Jerusalem score is his method**, not his tracer: the morning's air (the monthly minimum), traced rather
+  than scaled from 34.48′, plus Keller & Hall's rule. With our tracer and open ERA5 minimum temperatures the same method
+  gives −0.2 s / 12.1 s on all 2,209.
+- How it does on every other timing we have, and what was adopted, is in the next section.
+
+## 2026-11-29: every timed sunrise and sunset, every method (`research/sunsets/all-methods.mjs`, `blend.mjs`)
+
+Two engine corrections first. (1) The apparent altitude of the Sun's limb is found by repeating apparent = geometric +
+refraction(apparent); it started at the geometric altitude and stopped after 3 rounds, 12–29″ short of the answer near
+the horizon (1–2.5 s of sunrise). It now starts near the answer and is exact to 1″. On the 2,209 sunrises the kept method
+gives −0.3 s / 14.2 s (Rav Druk −0.2 / 14.5, R' Golan −1.0 / 11.0, Rav Zuriel −4.4 / 11.3). (2) With a ray-traced table
+the limb far below the horizon gave no number, so a visible sunset over the sea from a height was never found; such a
+point now counts as hidden.
+
+Then all 2,950 events, observed − computed rms (s): Keller's sunrises, Sampson's Edmonton sunrises (↑) and sunsets (↓)
+over his measured horizon, Schaefer & Liller's sunsets over the Pacific, Rarogiewicz's Mount Wilson sunsets.
+
+| Method | Druk | Golan | Zuriel | Edmonton ↑ | Edmonton ↓ | Chile/Hawaii ↓ | Mount Wilson ↓ |
+|---|---|---|---|---|---|---|---|
+| Kept: daily-mean normals, 34.48′ scaled by P/T | 14.5 | 11.0 | 11.3 | 88.5 | 51.5 | 55.6 | 100.1 |
+| Plain 34.48′ (standard air at the eye) | 17.8 | 14.3 | **10.5** | 93.9 | 58.9 | 55.8 | 96.0 |
+| Traced standard atmosphere, daily mean | 16.6 | 14.3 | 14.0 | 89.8 | 49.4 | 58.4 | 126.9 |
+| Traced, monthly minimum (the morning's air) | 14.9 | 12.1 | 12.7 | **84.9** | **46.3** | 60.2 | 127.2 |
+| Traced minimum + Keller & Hall's rule (Zemaneh Yosef's) | **12.4** | 10.1 | 12.7 | 84.9 | 46.3 | 60.2 | 127.2 |
+| **Kept + Keller & Hall's rule** | 13.0 | **9.5** | 11.3 | 88.5 | 51.5 | 55.6 | 100.1 |
+
+- Every method wins somewhere. The traced standard atmosphere fails looking far down over the sea (Mount Wilson,
+  −1.25°: the marine layer bends the light more than a standard atmosphere does); plain 34.48′ wins over the raised
+  horizon on the coast; the morning minimum wins in Edmonton's cold.
+- A smooth choice by the horizon's angle (blending two methods between two angles) was searched and tested group by
+  group, each scored by the rule fitted without it: 46.4 s against 47.5 s on average, but worse at Neve Yaakov and Bnei
+  Brak. Not better everywhere, so not adopted.
+- **Kept + Keller & Hall's rule is better or equal on every set**: it only acts on sunrises after a night of more than
+  13 h over a horizon at or below level, and it is Keller & Hall's published 15 s, not fitted here. A smooth version
+  (the 15 s growing with the night from 12.5 to 13.5 h and with the horizon from +0.1° down to −0.1°) scores the same
+  (Druk 12.9, Golan 9.7) without a 15 s jump at the thresholds. **Kept** (2026-11-29, on by default with averaged air; `dawnInversion: false` turns it off): all 2,209 now 2.9 s / 12.6 s.
 
 ## Tested and not adopted
 

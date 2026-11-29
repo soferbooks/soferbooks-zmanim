@@ -80,8 +80,8 @@ sees the open horizon, lower than level, wherever no far mountain rises above it
 
 A day's walk is 40 mil (Pesachim 93b). At 2,000 amot to the mil and Rav Chaim Na'eh's amah of 48 cm that is 38.4 km.
 The smaller amah is used because it counts more mountains, which is the stricter side for both sunrise and sunset.
-Beyond a day's walk the engine looks for mountains out to 100 km: the mountains of Moab are some 40 to 90 km from
-Jerusalem, and past 100 km the Earth's curve hides anything lower than about 700 m.
+Beyond a day's walk the engine looks for mountains out to 150 km: the mountains of Moab are some 40 to 90 km from
+Jerusalem, and higher ranges farther off still hide the Sun (Jabal al-Druze is 119 km from Tzfat).
 
 The introduction also cites the Gemara (B'chorot 54b) that a shepherd can see 16 mil. That is brought about eyesight,
 to explain why we no longer see three stars at three-quarters of a mil after sunset (Rabbi Issur Zalman Meltzer on Ben

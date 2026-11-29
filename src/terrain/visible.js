@@ -2,7 +2,7 @@
 // (last touches) the terrain at the Sun's azimuth, seen from the vantage point. Then the safety cushion, and a flag when
 // the ground that decides it is near (buildings and trees there are not in the elevation data).
 import { transit, crossing, sunPosition, sunDistance } from '../sun.js';
-import { horizonRefraction, horizonDip } from '../refraction.js';
+import { horizonRefraction, horizonDip, standardAirAt } from '../refraction.js';
 import { horizonAt, farSky } from './skyline.js';
 
 const D2R = Math.PI / 180;
@@ -46,8 +46,11 @@ function clearance(t, place, sky, refrH, floor) {
   if (!hz) return { f: NaN };
   if (floor !== undefined && !(hz.angle > floor)) hz = { angle: floor, dist: null, floor: true };
   const upper = p.altitude + sunDistance(t).radiusDeg; // geometric upper limb
-  let app = upper;
-  for (let i = 0; i < 3; i++) app = upper + refrH(app); // apparent = geometric + R(apparent)
+  // apparent = geometric + R(apparent), started near the horizon refraction so a ray-traced table is asked inside its
+  // range. A table has no value for rays that would come down to the ground (NaN): that point is hidden.
+  let app = upper + 0.55;
+  for (let i = 0; i < 4; i++) app = upper + refrH(app);
+  if (!Number.isFinite(app)) return { f: -1, hz, az: p.azimuth };
   return { f: app - (hz.floor ? hz.angle : skylineInAir(hz, sky, refrH, place.elevation)), hz, az: p.azimuth };
 }
 
@@ -61,8 +64,9 @@ function bisect(lo, hi, g) { // g(lo) < 0 <= g(hi) (or reversed sign handled by 
 
 /**
  * Visible sunrise and sunset on a civil date. sky = computeSkyline() result. cfg.refraction = { sunrise: {tempC,
- * pressure}, sunset: {...} } or degrees; cfg.cushionS (default 15). Returns { sunrise, sunset } each
- * { time (epoch ms, cushion included), raw (without cushion), angle (°), dist (m), near (bool), azimuth } or null.
+ * pressure}, sunset: {...} } or degrees; cfg.cushionS (default 15); cfg.dawnInversion (default on: Keller & Hall's
+ * dawn-inversion allowance, below). Returns { sunrise, sunset } each { time (epoch ms, cushion included), raw (without
+ * cushion), angle (°), dist (m), near (bool), azimuth, inversionS (s taken off for a dawn inversion, when any) } or null.
  */
 export function visibleRiseSet(date, sky, cfg = {}) {
   // A set of candidate vantages (computeHorizonSet): the earliest sunrise and the latest sunset of any of them.
@@ -93,7 +97,14 @@ export function visibleRiseSet(date, sky, cfg = {}) {
     LEVELS_MEMO.set(key, base);
   }
   const noon = base.noon;
-  const refr = (ev) => refractionModel(typeof cfg.refraction === 'number' ? cfg.refraction : cfg.refraction?.[ev]);
+  // No air given for the event: the standard air at the eye's height (standardAirAt), not the sea-level 34.48′.
+  const airOf = (ev) => {
+    if (typeof cfg.refraction === 'number') return cfg.refraction;
+    const r = cfg.refraction?.[ev];
+    if (r && (typeof r === 'number' || typeof r.refraction === 'function' || (r.tempC != null && r.pressure != null))) return r;
+    return standardAirAt(v.eye);
+  };
+  const refr = (ev) => refractionModel(airOf(ev));
   const cushion = (cfg.cushionS ?? CUSHION_S) * 1000;
   // cfg.diskin (the far skylines, Rabbi Diskin): the nearer hills are disregarded, so where no far mountain rises above
   // it the Sun is seen on the sea-level horizon from the vantage (its dip, standard terrestrial refraction).
@@ -124,6 +135,20 @@ export function visibleRiseSet(date, sky, cfg = {}) {
       const f = g(t);
       if (fp < 0 && f >= 0) { sunrise = result(bisect(prev, t, g), rR, +1); break; }
       prev = t; fp = f;
+    }
+    // Dawn inversion (Keller & Hall 2022, Computers & Geosciences 161, 105044): after a long night the air near the ground
+    // is colder than any average shows, and over a horizon at or below level the light grazes it: the Sun is seen ~15 s
+    // earlier. Their rule (night > 13 h, horizon <= 0.01°) made smooth here: the 15 s grows with the night from 12.5 to
+    // 13.5 h and with the horizon from +0.1° down to −0.1°, so a day or a hill either side of the line does not jump the
+    // time. Only with averaged air (normals, a day's forecast): a ray-traced air profile already holds any inversion.
+    // Tested 2026-11-29 on every timed sunrise and sunset we have (docs/EXPERIMENTS.md): Rav Druk 14.5 → 12.9 s rms,
+    // R' Golan 11.0 → 9.7 s, and no other set changed (it never applies there). cfg.dawnInversion = false turns it off.
+    if (sunrise && cfg.dawnInversion !== false && !rR.table) {
+      const pg = new Date(Date.UTC(date.y, date.m - 1, date.d - 1)), prevDay = { y: pg.getUTCFullYear(), m: pg.getUTCMonth() + 1, d: pg.getUTCDate() };
+      const lastSet = crossing(prevDay, place, -0.833, -1, transit(prevDay, place));
+      const ramp = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+      const s = lastSet === null ? 0 : 15000 * ramp((level - lastSet) / 3600000, 12.5, 13.5) * ramp(-sunrise.angle, -0.1, 0.1);
+      if (s > 0) sunrise = { ...sunrise, time: Math.round(sunrise.time - s), raw: Math.round(sunrise.raw - s), inversionS: +(s / 1000).toFixed(1) };
     }
   }
   // Sunset: scan backward from after the level sunset; the last moment the limb is above the skyline.

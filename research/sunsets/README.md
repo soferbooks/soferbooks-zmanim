@@ -14,3 +14,5 @@ The results are in [docs/EXPERIMENTS.md](../../docs/EXPERIMENTS.md), under "Test
 
 Run the `.mjs` scripts with `node` from the repository root. They download terrain blocks and Open-Meteo normals on the
 first run into `cache/` (not committed). The ERA5 scripts need a Copernicus key in `~/.cdsapirc`.
+| `method-edmonton.mjs` | Sampson's Edmonton timings under Zemaneh Yosef's sunrise method (the monthly minimum temperature traced through a standard atmosphere, plus Keller & Hall's rule; sunsets with the monthly mean, traced), against the app's method and plain 34.48′ (2026-11-29). |
+| `all-methods.mjs`, `blend.mjs`, `smoothrule.mjs` | Every timed sunrise and sunset (Keller, Edmonton, Schaefer & Liller, Mount Wilson) under each refraction method; a search for a smooth choice of method by the horizon's angle, tested group by group; Keller & Hall's rule hard and smooth (2026-11-29). |

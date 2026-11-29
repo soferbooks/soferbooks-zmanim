@@ -9,16 +9,19 @@
 import { Dem } from './dem.js';
 import { K_STANDARD } from '../refraction.js';
 import { visibleRiseSet } from './visible.js';
+import { fetchRoyHorizon, skylineFromRoy } from './royhorizon.js';
 
 // A pause for the page between pieces of the work (the skylines take seconds on a phone).
 // Without setTimeout (JavaScriptCore, QuickJS, Hermes with no host timers) it only yields to other promises.
 const breathe = () => (typeof globalThis.setTimeout === 'function' ? new Promise((r) => globalThis.setTimeout(r, 0)) : Promise.resolve());
 export const TECHUM_M = 1200;
 export const EYE_M = 1.6;
-// 100 km: Rav Druk's skyline over the Moab plateau has peaks 60–76 km away; searched to 60 km, his 1,921 observed
-// sunrises scored 17.0 s rms, to 150 km 14.2 s (EXPERIMENTS.md, "How far the skyline reaches"). Past 100 km the Earth's
-// curve hides anything under about 700 m.
-export const MAX_KM = 100;
+// 150 km: Rav Druk's skyline over the Moab plateau has peaks 60–76 km away; searched to 60 km, his 1,921 observed
+// sunrises scored 17.0 s rms, to 150 km 14.2 s (EXPERIMENTS.md, "How far the skyline reaches"). 100 km was enough there
+// (the Earth's curve hides anything under about 700 m beyond it), but not where higher mountains stand farther off:
+// Jabal al-Druze 119 km from Tzfat, San Gorgonio and San Jacinto 135–143 km from Los Angeles put those sunrises up to
+// 129 s and 132 s early (against Zemaneh Yosef's 150 km horizons, 2026-11-29; at 150 km within 8 s and 4 s rms).
+export const MAX_KM = 150;
 export const AZ_STEP = 0.1;
 // Resolution by distance: [from m, to m, level] (0 = full 1″, 1 = 2″, 2 = 4″, 3 = 8″ overviews). Full resolution to
 // 60 km: the overviews average the ground, which lowers peaks and gives an earlier (lenient) sunrise. Measured 2026-11-05
@@ -172,6 +175,9 @@ export async function findVantages(dem, place, { techumM = TECHUM_M, count = 25,
 /**
  * Chai Tables' way (a design decision): skylines from every candidate vantage within a techum; each day the earliest
  * sunrise and the latest sunset of any of them (visible.js). opts.shaveM: ground ignored around each candidate.
+ * opts.terrain: 'own' (default: our skylines from opts.source) or 'royzmanim' (each candidate's skyline from Zemaneh Yosef's
+ * horizon server, royhorizon.js, its finer bare earth; our own skyline for any candidate the server fails on; the far
+ * skylines stay ours, as the server ignores at most the nearest 20 km). opts.fetchFn for the server.
  * onProgress as computeSkyline, plus phase 'candidates' (done / total skylines).
  */
 export async function computeHorizonSet(place, opts = {}, onProgress = () => {}) {
@@ -184,7 +190,13 @@ export async function computeHorizonSet(place, opts = {}, onProgress = () => {})
     const c = cands[i];
     // The far mountains at full detail when the far skylines are (the app's "Far mountains in full detail").
     const levels = opts.levels ?? (opts.farLevels?.every(([, , l]) => l === 0) ? [[0, Infinity, 0]] : LEVELS);
-    const sky = await computeSkyline(place, { ...opts, dem, levels, techumM: opts.shaveM ?? SHAVE_M, vantage: { lat: c.lat, lon: c.lon, eye: c.ground + eye } },
+    let sky = null;
+    if (opts.terrain === 'royzmanim') {
+      try {
+        sky = skylineFromRoy(await fetchRoyHorizon(c.lat, c.lon, { eyeM: eye, minKm: (opts.shaveM ?? SHAVE_M) / 1000, fetchFn: opts.fetchFn }));
+      } catch { sky = null; } // our own skyline instead
+    }
+    sky ??= await computeSkyline(place, { ...opts, dem, levels, techumM: opts.shaveM ?? SHAVE_M, vantage: { lat: c.lat, lon: c.lon, eye: c.ground + eye } },
       (p) => { if (p.phase === 'download') onProgress(p); });
     delete sky.place;
     // Rabbi Diskin's horizon: only the mountains more than a day's walk away (FAR_M); the same high point, the same
@@ -207,9 +219,9 @@ export const SHAVE_M = 300;
 // for Jerusalem); farther ones, like the mountains of Moab, are the horizon. The smaller amah counts more mountains,
 // which is the stricter side for both sunrise and sunset.
 export const FAR_M = 38400;
-// How far the far skylines look: the mountains of Moab are some 40–90 km from Jerusalem; past 100 km the Earth's curve
-// hides anything under about 700 m.
-export const FAR_MAX_KM = 100;
+// How far the far skylines look: the mountains of Moab are some 40–90 km from Jerusalem; as MAX_KM, 150 km for the
+// higher, farther ranges (Jabal al-Druze from Tzfat, the San Bernardino peaks from Los Angeles).
+export const FAR_MAX_KM = 150;
 // The far skylines read the maps' 4″ overviews (about 120 m): at 40–100 km a cell's error is a few metres of height, a
 // few seconds of time, and the download stays about the same as before (the full 1″ out to 100 km would be about three
 // times as much).

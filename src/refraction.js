@@ -47,6 +47,16 @@ export function stationPressure(seaLevelHPa, h) {
   return seaLevelHPa * (1 - 2.25577e-5 * h) ** 5.25588;
 }
 
+// The standard value's own air (1010 hPa, 10 °C at sea level) brought up to height h (m) with the standard lapse: the
+// air to use when there are no weather data. At sea level it gives exactly STANDARD_REFRACTION_DEG; higher up, less, as
+// the thinner air bends the light less. Without it an observer at 750 m got the sea-level 34.48′: on Rabbi Keller's
+// observed sunrises at Armon HaNatziv and Neve Yaakov the computed sunrise came ~16 s early on average (2026-11-29,
+// against Zemaneh Yosef's calculator, which scales its 34.48′ for height).
+export const standardAirAt = (h) => {
+  const hh = Math.max(0, Number(h) || 0);
+  return { tempC: T0 - 273.15 - 0.0065 * hh, pressure: P0 * stationPressure(1, hh) };
+};
+
 const EARTH_RADIUS_M = 6371008.8; // IUGG mean radius
 // Standard coefficient of terrestrial refraction (light near the ground bends with ~1/7.7 of the Earth's curvature;
 // geodesy's usual 0.13, the value Zemaneh Yosef's terrain tracer uses as its standard air).

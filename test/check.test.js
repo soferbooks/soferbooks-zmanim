@@ -60,5 +60,31 @@ for (const set of ['degrees', 'fixed', 'seasonal']) ok(Number.isFinite(pick(dayZ
   ok(e === null, `a skyline is computed without setTimeout${e ? ` (${e.message})` : ''}`);
 }
 
+// Zemaneh Yosef's horizon server (royhorizon.js), with a fake server: a 503 "computing" answer is asked again, and the
+// answer becomes a skyline whose angle is the point's apparent elevation (curvature, k = 0.13).
+{
+  const { fetchRoyHorizon, skylineFromRoy } = await import('../src/terrain/royhorizon.js');
+  const entry = (az, d, h) => ({ azimuthDeg: az, distanceKm: d, heightM: h, floorM: 0 });
+  const answer = { params: { eyeM: 1.6, minKm: 0.3, maxKm: 150 }, terrain: { layers: 'x' }, points: [{ lat: 31.75, lon: 35.24, ground: 750, height: 751.6,
+    sunrise: [entry(60, 60, 950), entry(60.1, 60, 950)], sunset: [entry(240, 1.2, 790), entry(240.1, 1.2, 790)] }] };
+  let calls = 0;
+  const fake = async () => (++calls === 1 ? { ok: false, status: 503, json: async () => ({ computing: true, retryAfterS: 0 }) } : { ok: true, status: 200, json: async () => answer });
+  const saved = globalThis.setTimeout; globalThis.setTimeout = (f) => saved(f, 0);
+  const j = await fetchRoyHorizon(31.75, 35.24, { fetchFn: fake });
+  globalThis.setTimeout = saved;
+  ok(calls === 2 && j.points[0].height === 751.6, 'the horizon server: a 503 while computing is asked again');
+  const sky = skylineFromRoy(j);
+  const R = 6371000, want = Math.atan((950 - 751.6) / 60000 - (60000 * 0.87) / (2 * R)) * 180 / Math.PI;
+  ok(Math.abs(sky.east.angle[0] - want) < 0.002 && sky.vantage.eye === 751.6 && sky.east.az0 === 60 && sky.west.dist[0] === 1200, `the server's horizon as a skyline (${sky.east.angle[0]}° against ${want.toFixed(4)}°)`);
+}
+// With no weather data, the visible sunrise takes the standard air at the eye's height: the standard 34.48′ at sea level,
+// less up high.
+{
+  const { standardAirAt, horizonRefraction, STANDARD_REFRACTION_DEG } = await import('../src/refraction.js');
+  ok(Math.abs(horizonRefraction(standardAirAt(0)) - STANDARD_REFRACTION_DEG) < 1e-12, 'standard air at sea level is the standard 34.48′');
+  const r750 = horizonRefraction(standardAirAt(750)) * 60;
+  ok(r750 > 31.5 && r750 < 32.5, `standard air at 750 m: ${r750.toFixed(2)}′`);
+}
+
 console.log(bad ? `${bad} of ${n} input checks failed` : `checks: all ${n} pass (bad input throws; a failed terrain download is an error)`);
 process.exit(bad ? 1 : 0);

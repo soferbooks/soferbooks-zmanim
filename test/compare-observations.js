@@ -25,7 +25,7 @@ if (!existsSync(obsUrl)) {
 }
 const fx = JSON.parse(readFileSync(obsUrl));
 const source = arg('source', 'auto-bare');
-// --maxkm: how far the skyline is searched (default the engine's MAX_KM, 100). --farlevel: the resolution beyond 60 km
+// --maxkm: how far the skyline is searched (default the engine's MAX_KM, 150). --farlevel: the resolution beyond 60 km
 // (default the engine's, 2 = the maps' 4″ overview; 0 = full). The old 60 km skylines are in the file without a suffix.
 const maxKm = Number(arg('maxkm', MAX_KM));
 const farLevel = Number(arg('farlevel', LEVELS.at(-1)[2]));
