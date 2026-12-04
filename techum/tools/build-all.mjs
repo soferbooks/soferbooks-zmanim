@@ -59,8 +59,8 @@ function build(L) {
   // 1. the five options
   const OPT = {
     elyashiv: [tr('Each town is squared alone. Squares that overlap do not join the towns.', 'כל עיר מרבעין לעצמה, וריבועים הנוגעים זה בזה אינם מצרפים את הערים.'),
-      tr(`Rav Elyashiv (Machaneh Yisrael 3:6), Rav Nissim Karelitz, Rav Belsky ${c}, Gvul HaYam pp. 25–28 as summarized by R. Yair Hoffman; Rav Dovid Feinstein ${c}, Mi-Darkei HaTechum (other reports say he joins).`,
-        `הגרי"ש אלישיב (מחנה ישראל ג:ו), הגר"נ קרליץ, הגר"י בעלסקי ${c}, בספר גבול הים עמ' כה–כח כפי שסיכמו הר"י הופמן; הגר"ד פיינשטיין ${c}, בספר מדרכי התחום (ויש מביאים בשמו שמצרפין).`)],
+      tr(`Rav Elyashiv (Machaneh Yisrael pp. 19–22), Rav Nissim Karelitz, Rav Belsky ${c}, Gvul HaYam pp. 25–28 as summarized by R. Yair Hoffman; Rav Dovid Feinstein ${c}, Mi-Darkei HaTechum (other reports say he joins).`,
+        `הגרי"ש אלישיב (מחנה ישראל עמ' יט–כב), הגר"נ קרליץ, הגר"י בעלסקי ${c}, בספר גבול הים עמ' כה–כח כפי שסיכמו הר"י הופמן; הגר"ד פיינשטיין ${c}, בספר מדרכי התחום (ויש מביאים בשמו שמצרפין).`)],
     onebox: [tr('Only the towns whose own squares overlap the home town\'s square join it. A town joined this way brings in no further towns, and each keeps its own square.', 'רק הערים שריבוען נוגע בריבוע עירו מצטרפות אליה, ועיר שנצטרפה כך אינה מצרפת עוד ערים אחרות, וכל אחת עומדת בריבועה.'),
       tr('No posek found who says this in so many words. It was built as one reading of Rav Shlomo Miller\'s "no new, bigger box" (Gvul HaYam). Lakewood (section 5) shows it does not match his ruling there, so it is not his view.', 'לא מצאנו פוסק שאמר כן בפירוש. נבנה כפירוש אחד בדברי הגר"ש מילר "אין עושין ריבוע חדש גדול" (גבול הים). ובלייקווד (סעיף ה\') אינו מתאים לפסקו שם, ואם כן אין זו שיטתו.')],
     once: [tr('Towns whose squares overlap join, and so on from square to square without end; but no new square is drawn around them, so each town keeps its own square.', 'ערים שריבועיהן נוגעים זה בזה מצטרפות, וכן מריבוע לריבוע בלי סוף; אבל אין עושין ריבוע חדש סביב כולן, אלא כל עיר עומדת בריבועה.'),

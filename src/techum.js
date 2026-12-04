@@ -20,7 +20,7 @@ export const DEFAULTS = {
   minBuildings: 6,       // a group of fewer is not a city (techumin)
   triangle: true,        // 398:8
   triangleWideMiddle: 'noMerge', // a middle village wider than the gap: Tur / Chazon Ish 'noMerge', Gr"a 'merge'
-  // Squares (ribua) that overlap join the cities: 'no' (Rav Elyashiv, Machaneh Yisrael 3:6; Rav Nissim Karelitz; Rav
+  // Squares (ribua) that overlap join the cities: 'no' (Rav Elyashiv, Machaneh Yisrael pp. 19–22; Rav Nissim Karelitz; Rav
   // Belsky), 'once' (Rav Shlomo Miller: the original squares join, no new bigger square), 'repeat' (the joined city is
   // squared again, and so on: Minchas Yitzchak 8:33, Rav Yaakov and Rav Shmuel Kamenetsky, Rav Wosner, as they are
   // usually cited without the limit). Lakewood's dispute (Gvul HaYam pp. 25-28).

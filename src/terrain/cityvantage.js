@@ -1,6 +1,6 @@
 // The candidate high points for visible sunrise and sunset, taken from the town the location stands in (ibur ha'ir,
 // techum.js) under the strictest view on joining squares: squares that overlap do not join towns (view A: Rav Elyashiv,
-// Machaneh Yisrael 3:6; Rav Nissim Karelitz; Rav Belsky). The whole town counts, as Luach Ahavat Shalom stands "on the
+// Machaneh Yisrael pp. 19–22; Rav Nissim Karelitz; Rav Belsky). The whole town counts, as Luach Ahavat Shalom stands "on the
 // highest hill in the city" (Mordy, 2026-12-04: "for now we can for sure use the strictest opinion for techum").
 // Only dwellings are high points: a house's ground, eye 1.6 m above it. The town's buildings come from OpenStreetMap
 // (fetchOsmBuildings) or from opts.fetchBuildings; the box around the location grows until the town lies inside it.

@@ -152,8 +152,8 @@ This is the Purim "connected to the walled city" question, not techum. Under the
 - **Dispute:** are North Lakewood (the yeshiva) and South Lakewood one city? They are separated by Lake Carasaljo and its parks. Boxing out North Lakewood takes in parts of South Lakewood. Boxing out South Lakewood may not reach much of North Lakewood.
 - **Positions on whether a box (ribua) joins another city:**
   - Joins: Minchas Yitzchak 8:33, Rav Yaakov Kamenetsky, Rav Wosner, Rav Shmuel Kamenetsky, and Rav Shlomo Miller (who adds that no newer, bigger box may be drawn). Rav Chaim Kanievsky and Rav Dovid Feinstein read the Chazon Ish this way. (Halachipedia, citing *Mi-Darkei HaTechum* p.18, instead lists Rav Dovid Feinstein as not joining.)
-  - Does not join: Rav Elyashiv (Machaneh Yisrael 3:6), Rav Nissim Karelitz, and Rav Belsky ("should not rely").
-  - Chazon Ish 110:16 left it open.
+  - Does not join: Rav Elyashiv (cited in *Machaneh Yisrael* pp. 19–22 and *Kiryat Ariel*), Rav Nissim Karelitz, and Rav Belsky ("should not rely").
+  - Chazon Ish 110:16 left it open. See section 11 for the fuller picture.
   - Keshes (bow) and three-village (Eruvin 57b) questions are raised but not settled.
 - **Seforim:**
   - R. Chaim Tzvi Gorelick (republished 5774)
@@ -167,6 +167,76 @@ This is the Purim "connected to the walled city" question, not techum. Under the
 - R. Yair Hoffman (YWN, 14 July 2017, https://www.theyeshivaworld.com/?p=1317635): "No Seforim, to this author's knowledge, have been written about the Catskills."
 - A 2014 JDN photo set, "checking the techum Shabbos in the Catskills," has no captions, names or boundary.
 - Halachically Speaking (Vol. 12 Issue 11, Kof-K) says "maps are available" and "A fenced-in bungalow colony would be like a city," citing *A Guide to Techum Shabbos* p.19. Neither the maps nor that book could be located.
+
+## 11. Added after Gemini Deep Research (checked 4 Dec 2026)
+
+Gemini's report (shared 4 Dec 2026) mostly relied on Halachipedia, Peninei Halacha's *Harchavot* and R. Yair Hoffman.
+Each item below says what I checked it against.
+
+**Read in the original:**
+
+- **Shoneh Halachos (Rav Chaim Kanievsky), vol. 2, hilchos techumin 398:18–21, pp. 383–384** (HebrewBooks 49174):
+  - 398:18: houses inside the place that is squared count as the city even if they are more than 70 amot from it
+    (Chazon Ish O.C. 80, s.v. 55a).
+  - 398:19: a group of houses on one side, more than 141⅓ amot from the city but inside its square. Chazon Ish 80 counts
+    it with the city because it is swallowed in the square. Chazon Ish 110:16 also concludes "נחשב הכל כעיר אחת כיון
+    שהיוצא השמאלי מובלע תוך המקום שמרבעין", but adds that this is not so clear: "הדבר צריך הכרע".
+  - So in Shoneh Halachos the Chazon Ish's doubt is about **houses that fall inside the city's own square** (view B,
+    "one box"). It is not stated there as two towns whose squares only overlap.
+  - 398:21 (p. 384) is the bow shape: the arms join if the diagonal is under 4000 amot, or neither corner is more than
+    2000 amot from the gap; beyond 4000 amot they do not join (Chazon Ish 110:16).
+- **Peninei Halacha, Harchavot 30:8** (https://ph.yhb.org.il/plus/01-30-08/):
+  - 30:8c asks whether the next house must be within 70⅔ amot of a house, or only within 70⅔ amot of the square
+    drawn around the city so far (פגום לפגום; Yerushalmi Eruvin 5:1 with Korban HaEdah; Rema 398:5). This is another way
+    to grow a city, house by house from the square, which our five views do not model.
+  - It reads Chazon Ish 110:16 as "ריבוע עיר הפוגש בריבוע של עיר אחרת מחבר את הערים", and says that this is Rashi's view
+    on 55a. Chazon Ish 80 says the square does not join towns, but its heading reads "הערות שלא בעיון בספרי המפרשים
+    והפוסקים". Minchas Yitzchak 8:33 rules the same way. Tikkun Eruvin (5, n. 119) cites Yeshuas David O.C. 45 that this is
+    the Meiri's view.
+  - Against it: the Shulchan Aruch's wording (398:6), house next to house, and Rav Elyashiv (*Kiryat Ariel*).
+  - **The smallest town:** three courtyards of two houses each (SA 398:10); six houses with a courtyard each (Chazon
+    Ish 110:19); 50 residents where there are no courtyards (Tikkun Eruvin 5:43); 100 residents (Maharsham, Daas Torah
+    398:1).
+- **Mechzeh Eliyahu (R. Pesach Eliyahu Falk) 1:74** (HebrewBooks 21547, p. 250) is a long piece, "קונטרס בענין
+  מרבעין את העיר", on whether Gateshead and Newcastle are one city, in nine teshuvos. I saw only the opening page.
+  Halachipedia says he is lenient. **Not read to the end.**
+
+**Confirmed on Halachipedia's Techum page (a secondary source; the sefarim themselves not seen):**
+
+- *Gvul Rishonim* p. 78: Rav Shmuel Kamenetsky, Rav Yaakov Blau, Rav Yaakov Kamenetsky and Rav Moshe Feinstein join
+  towns by their squares. The author heard from reliable people that Rav Elyashiv was lenient when there was need, and
+  that Rav Dovid Feinstein was lenient, while others quote both as strict. (Gemini put these oral reports in
+  *Mi-Darkei HaTechum*; Halachipedia has them in *Gvul Rishonim*.)
+- *Machaneh Yisrael* (R. Dimitrovsky) pp. 19–22: **whoever is lenient has what to rely on**, from the Rambam and the
+  Meiri. He cites Rav Elyashiv as strict. (We had cited this as "Machaneh Yisrael 3:6"; Halachipedia gives pp. 19–22.)
+- Dirshu Mishnah Berurah 398:21: Rav Dovid Landau is strict, because the Chazon Ish left it open. Rav Wosner (*Kitzur
+  Hilchos Medidas Techumin*) is lenient. Rav Elyashiv is strict.
+- Zecher Tzvi, *Techum Shabbat U'Medidato* p. 21: lenient on the strength of the Chazon Ish.
+- *Gvul Binyamin* is p. 298, not p. 302. It quotes Rav Yeshayahu Shimonovitz, in the name of his father and of Rav
+  Yaakov Kamenetsky, that crossing the Williamsburg Bridge is forbidden. It explains the custom of crossing by the
+  squares, not by joining: Brooklyn's square takes in most of Manhattan, and Manhattan's takes in Williamsburg.
+- Manhattan and Brooklyn are one city: the Satmar Rebbe (cited in **Minchas Yitzchak 7:24**), Rav Yechezkel Roth (*Emek
+  HaHalacha* 3:25), *Otzros Halacha* v.6 p.427; see Mishneh Halachos 8:178.
+
+**Not checked (Gemini's word only):**
+
+- **What counts as a home** (Asif, Aug. 2024, file 9.-99-166.pdf):
+  - Factories, offices and shops do not count unless they have a permanent dining room.
+  - Schools that serve regular meals, and dormitories, do count.
+  - By that measure Bnei Brak, Givat Shmuel and Kiryat Ono join, through the Bnei Akiva dormitories and Bar-Ilan's wall.
+  - It uses the Chazon Ish's amah (57.6 cm).
+  - A Daat.ac.il essay is said to exclude a workplace with no eating or sleeping.
+  - The site sent the PDF as a download, so it was not opened.
+- Rav Asher Weiss (*Ohalei HaAmud*, Dirshu sheet 155): on whether an unfinished house counts.
+- Netz hanirah and the techum: a blog (R. Yoel Amital) and a forum thread only. Nothing found from Luach Ahavat Shalom,
+  Rav Yaakov Hillel or Chai Tables.
+
+**What it means for the engine:**
+
+- The views are unchanged.
+- Two open questions now have sources:
+  1. **Which buildings count.** The Asif article, if confirmed, would leave out shops, offices and factories.
+  2. **Growing a city from its square** (פגום לפגום, Peninei Harchavot 30:8c). This is not modelled yet.
 
 ---
 
@@ -213,8 +283,11 @@ This is the Purim "connected to the walled city" question, not techum. Under the
 
    This needs its own profile switch.
 7. **Overlapping boxes join cities:**
-   - Join: Chazon Ish's suggestion, Minchas Yitzchak, Rav Wosner, Rav Shmuel Kamenetsky, Rav Shlomo Miller.
-   - Do not join: Rav Elyashiv, Rav Nissim Karelitz, Rav Belsky, Rav Dovid Feinstein per *Mi-Darkei HaTechum*.
+   - Join: Chazon Ish's suggestion, Minchas Yitzchak, Rav Wosner, Rav Shmuel Kamenetsky, Rav Shlomo Miller; also, per
+     Halachipedia, Rav Moshe Feinstein, Rav Yaakov Kamenetsky and Rav Yaakov Blau (*Gvul Rishonim* p. 78), Mechzeh
+     Eliyahu 1:74 and 77, Zecher Tzvi p. 21. *Machaneh Yisrael* pp. 19–22: the lenient have what to rely on.
+   - Do not join: Rav Elyashiv, Rav Nissim Karelitz, Rav Belsky, Rav Dovid Feinstein per *Mi-Darkei HaTechum*, Rav Dovid
+     Landau (Dirshu 398:21). (Rav Elyashiv and Rav Dovid Feinstein are also reported lenient: *Gvul Rishonim* p. 78.)
    - Peninei: overlapping squares join unless the corners are more than 4000 amot apart.
    - Rav Shlomo Miller: no second, bigger box.
 8. **Squaring:** keep a straight side (Chazon Ish 110:23) or use cardinal directions (SA HaRav 398:3, Chayei Adam 68:14, Rav Schachter). L/keshes is filled in if the ends are under 4000 amot. Machaneh Yisrael: no new square around a filled-in shape.

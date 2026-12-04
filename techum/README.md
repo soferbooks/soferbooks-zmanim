@@ -23,7 +23,7 @@ Download the workbench file and open it in Edge or Chrome; it needs no internet.
 
 | View | What it does | Who holds it |
 |---|---|---|
-| A. Squares do not join | Each town is squared alone | Rav Elyashiv (Machaneh Yisrael 3:6), Rav Nissim Karelitz, Rav Belsky (cited, Gvul HaYam); Rav Dovid Feinstein (cited both ways) |
+| A. Squares do not join | Each town is squared alone | Rav Elyashiv (Machaneh Yisrael pp. 19–22; also reported lenient in need), Rav Nissim Karelitz, Rav Belsky (cited, Gvul HaYam), Rav Dovid Landau (Dirshu 398:21); Rav Dovid Feinstein (cited both ways) |
 | B. One box | Only towns whose own squares overlap the home town's square join; they bring in no others | No posek found who says it outright; it does not match Rav Shlomo Miller's Lakewood ruling |
 | C. A chain of squares | Overlapping squares join, square to square, but no new square is drawn | Rav Shlomo Miller (cited, Gvul HaYam: "no new, bigger box") |
 | D. Common square within 4000 amot | One common square, unless its empty corner is more than 4000 amot from the two squares | Peninei Halacha, Shabbat 30:9 |
