@@ -12,7 +12,10 @@ Halachic times (zmanim) from full-precision astronomy, in JavaScript (Node 18+ a
 - **Visible sunrise and sunset** over the real terrain out to 150 km (USGS 3DEP in the US, GEDTM30 elsewhere; or, with
   `terrain: 'royzmanim'`, each high point's horizon from Zemaneh Yosef's horizon server, whose national lidar and
   bare-earth models leave out city buildings), in the manner of Chai Tables: the earliest sunrise and the latest sunset
-  from the high points within a techum.
+  from the highest houses of the town the place stands in (ibur ha'ir), under the strictest view on joining squares
+  (see below); where there is no town, from the high points of the ground within a techum.
+- **Ibur ha'ir and the techum** (Shulchan Aruch O.C. 398) from building footprints, under five views on joining
+  squares, with reports for Great Neck and Lakewood and an offline workbench: [techum/](techum/).
 - **Also:** both ways of counting midday and midnight; Erev Pesach's last times to eat and to burn chametz; the 10th
   hour before Shabbat and Yom Tov; the traditional molad and the Birkat HaL'vanah window (3 or 7 days, half the month or 15
   days).
@@ -28,8 +31,10 @@ what was kept and what was rejected, with the numbers: [docs/EXPERIMENTS.md](doc
 ## The website
 
 [`website/Soferbooks Zmanim.html`](website/) is the whole Soferbooks Zmanim website in one file, built on this engine:
-download it and open it in any browser. It shows a day's zmanim with every opinion and a printable month, for Great
-Neck (with visible sunrise built in) or any place added by address. See [website/README.md](website/README.md).
+**[download it](https://github.com/soferbooks/soferbooks-zmanim/raw/main/website/Soferbooks%20Zmanim.html)** and open it
+in any browser. It shows a day's zmanim with every opinion and a printable month for Great Neck or any place in the
+world (by address, the device's location or coordinates; adding a place needs the internet). See
+[website/README.md](website/README.md).
 
 ## Use
 
@@ -54,7 +59,8 @@ moonRiseSet({ y: 2026, m: 10, d: 14 }, place, -1, { edge: 'lit' });   // moonset
 newMoon(Date.UTC(2026, 9, 10));                                        // the new moon nearest that moment
 ```
 
-Visible sunrise downloads elevation data (about 30–35 MB per place, once) and is a separate entry point:
+Visible sunrise downloads elevation data (about 30–35 MB per place, once) and the town's buildings from OpenStreetMap,
+and is a separate entry point (`vantageArea: 'circle'` keeps the older search of the ground within a techum):
 
 ```js
 import { prepareVisibleHorizon, visibleTimes } from 'soferbooks-zmanim/terrain';
@@ -78,7 +84,8 @@ npm test
 | `compare-roy.js` | Zemaneh Yosef's formulas (via KosherJava), 7 places, a whole year | within 4.2 s |
 | `compare-observations.js` | 2,209 observed sunrises (Rabbi Chaim Keller's collection) | mean 2.9 s, rms 12.6 s |
 | `moon.test.js` | JPL Horizons new moons and lunar positions; the nearest new moon from any moment; moonrise / moonset on the clock date | within 6 s / 0.002° |
-| `check.test.js` | bad input throws; a failed terrain download is an error, not the sea | 21 checks |
+| `check.test.js` | bad input throws; a failed terrain download is an error, not the sea | 25 checks |
+| `techum.test.js` | 398:6–7, the five views on joining squares and the techum, on toy towns | 13 checks |
 | `raytrace.test.js` | Starlink PAL's refraction integration | within 1.9″ |
 | `zmanim.test.js` | polar days, order of the zmanim, all forms, every opinion described | 776 checks |
 
@@ -95,6 +102,8 @@ redistributed here. Without internet on that first run it reports "skipped".
   **geotiff.js** (MIT); **KosherJava / kosher-zmanim** (LGPL-3.0) in the tests only.
 - **NASA JPL Horizons**, the **US Naval Observatory**, **USGS 3DEP**, **GEDTM30** (OpenGeoHub, CC BY 4.0), **Copernicus
   GLO-30**, **Open-Meteo** (ERA5 / forecasts, CC BY 4.0).
+- **Techum.app** (Shimon Lyons, MIT) for the ibur ha'ir algorithms; **OpenStreetMap** contributors and **Microsoft**'s
+  Global ML Building Footprints (both ODbL) for the buildings.
 - **Rabbi Chaim Keller** (Chai Tables) for the published sunrise observations of Rav Druk, R' Yisroel Golan and Rav Yosef
   Zuriel.
 

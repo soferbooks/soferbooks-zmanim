@@ -10,6 +10,7 @@ import { Dem } from './dem.js';
 import { K_STANDARD } from '../refraction.js';
 import { visibleRiseSet } from './visible.js';
 import { fetchRoyHorizon, skylineFromRoy } from './royhorizon.js';
+import { cityVantages } from './cityvantage.js';
 
 // A pause for the page between pieces of the work (the skylines take seconds on a phone).
 // Without setTimeout (JavaScriptCore, QuickJS, Hermes with no host timers) it only yields to other promises.
@@ -184,7 +185,17 @@ export async function computeHorizonSet(place, opts = {}, onProgress = () => {})
   const dem = opts.dem ?? new Dem({ source: opts.source ?? 'auto-bare' });
   const techum = opts.techumM ?? TECHUM_M, eye = opts.eyeM ?? EYE_M;
   onProgress({ phase: 'vantage', done: 0, total: 1 });
-  const cands = await findVantages(dem, place, { techumM: techum, count: opts.count ?? CANDIDATES });
+  // opts.vantageArea 'cityA': the highest dwellings of the town the place stands in, under view A (cityvantage.js);
+  // where there is no town or no building data, the high points of the ground within a techum, as before ('circle').
+  let cands = null, area = { kind: 'circle', techumM: techum };
+  if (opts.vantageArea === 'cityA') {
+    try {
+      const c = await cityVantages(place, { dem, count: opts.count ?? CANDIDATES, fetchFn: opts.fetchFn, fetchBuildings: opts.fetchBuildings });
+      if (c?.candidates.length) { cands = c.candidates; area = { kind: 'cityA', ...c.city }; }
+      else area.why = c ? 'no dwelling heights' : 'not in a town';
+    } catch (e) { area.why = 'buildings could not be downloaded'; }
+  }
+  cands ??= await findVantages(dem, place, { techumM: techum, count: opts.count ?? CANDIDATES });
   const skies = [];
   for (let i = 0; i < cands.length; i++) {
     const c = cands[i];
@@ -208,7 +219,7 @@ export async function computeHorizonSet(place, opts = {}, onProgress = () => {})
     skies.push(sky);
     onProgress({ phase: 'candidates', done: i + 1, total: cands.length });
   }
-  const set = { version: 2, place: { lat: place.lat, lon: place.lon }, params: { techum, eye, shave: opts.shaveM ?? SHAVE_M }, candidates: skies };
+  const set = { version: 2, place: { lat: place.lat, lon: place.lon }, params: { techum, eye, shave: opts.shaveM ?? SHAVE_M, area }, candidates: skies };
   if (opts.prune !== false) await pruneCandidates(set);
   onProgress({ phase: 'done', done: 1, total: 1 });
   return set;

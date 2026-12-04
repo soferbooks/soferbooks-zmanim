@@ -10,7 +10,7 @@ import { destination } from './skyline.js';
 
 export const MESSAGES = {
   start: 'Preparing the visible sunrise for this place. Until it is ready, sunrise and sunset are for a level horizon.',
-  vantage: 'Visible sunrise: finding the highest point nearby…',
+  vantage: 'Visible sunrise: finding the town and its highest houses…',
   download: (done, total) => `Visible sunrise: downloading the terrain map, ${done} of ${total} parts (once for this place)…`,
   skyline: (done, total) => `Visible sunrise: working out the skyline from high point ${Math.min(done + 1, total)} of ${total}…`,
   done: 'Visible sunrise ready.',
@@ -20,7 +20,9 @@ export const MESSAGES = {
 const WEIGHT = { vantage: [0, 5], download: [5, 60], candidates: [60, 100] };
 
 /**
- * Compute (or recompute) the skylines for a place, as Chai Tables does (a design decision): from the 8 highest local high
+ * Compute (or recompute) the skylines for a place, as Chai Tables does (a design decision): from the 8 highest houses of
+ * the town the place stands in, under the strictest view on joining squares (cityvantage.js; where there is no town, the
+ * 8 highest local high
  * points within a techum; each day the earliest sunrise and the latest sunset of any of them. onProgress({ phase,
  * percent, message }) as it goes. Resolves to the set (JSON-safe, ~20 KB per kept high point: cache it with the place).
  * Rejects on failure after reporting MESSAGES.failed.
@@ -29,7 +31,8 @@ export async function prepareVisibleHorizon(place, { onProgress = () => {}, ...o
   onProgress({ phase: 'start', percent: 0, message: MESSAGES.start });
   try {
     let started = false; // later high points may fetch a block or two more: report downloads only before the first skyline
-    return await computeHorizonSet(place, opts, ({ phase, done, total }) => {
+    // The high points: the town under the strictest view on joining squares (view A), unless opts.vantageArea says otherwise.
+    return await computeHorizonSet(place, { vantageArea: 'cityA', ...opts }, ({ phase, done, total }) => {
       if (phase === 'done') return onProgress({ phase, percent: 100, message: MESSAGES.done });
       if (phase === 'candidates') started = true;
       if (phase === 'download' && started) return;

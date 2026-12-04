@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lakewood techum workbench (offline)</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #111; display: grid; grid-template-columns: 380px 1fr; height: 100vh; overflow: hidden; }
+#side { overflow-y: auto; border-right: 1px solid #ccc; padding: 10px 12px; background: #fafafa; }
+#mapwrap { position: relative; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+h1 { font-size: 16px; margin: 0 0 4px; } h2 { font-size: 13.5px; margin: 14px 0 6px; color: #1e3a8a; border-bottom: 1px solid #c7d2fe; padding-bottom: 2px; }
+label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 3px 0; } label span { flex: 1; }
+input[type=number] { width: 90px; } input[type=text], textarea, select { width: 100%; font: inherit; } textarea { height: 54px; }
+button { font: inherit; padding: 4px 9px; margin: 2px 2px 2px 0; border: 1px solid #94a3b8; background: #fff; border-radius: 4px; cursor: pointer; }
+button.on { background: #1e3a8a; color: #fff; border-color: #1e3a8a; } button.go { background: #047857; color: #fff; border-color: #047857; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 4px 0; } th, td { border: 1px solid #ddd; padding: 2px 4px; text-align: left; vertical-align: top; } th { background: #eef2ff; }
+.ok { color: #047857; font-weight: 600; } .mid { color: #a16207; font-weight: 600; } .no { color: #b91c1c; font-weight: 600; }
+.muted { color: #666; font-size: 11.5px; } .row { display: flex; flex-wrap: wrap; gap: 2px; }
+#status { position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,.92); padding: 5px 9px; border-radius: 4px; border: 1px solid #ccc; max-width: 60%; }
+#legend { position: absolute; right: 10px; bottom: 10px; background: rgba(255,255,255,.92); padding: 6px 9px; border-radius: 4px; border: 1px solid #ccc; font-size: 11.5px; line-height: 1.5; }
+.sw { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 4px; }
+#tip { position: absolute; pointer-events: none; background: #111; color: #fff; padding: 3px 6px; border-radius: 3px; font-size: 11.5px; display: none; }
+details { margin: 4px 0; } summary { cursor: pointer; font-weight: 600; }
+</style></head><body>
+<div id="side">
+  <h1>Lakewood techum workbench</h1>
+  <div class="muted">Works offline. Building data: Microsoft footprints (ODbL), __N__ buildings, with USGS 3DEP ground heights. Engine: soferbooks zmanim (GPL-3.0), after Techum.app (MIT). A calculation tool, not a ruling.</div>
+
+  <h2>1. Opinion</h2>
+  <label><span>Opinion</span><select id="preset"></select></label>
+  <label><span>Name</span></label><input type="text" id="o_name">
+  <label><span>Who holds it / sources</span></label><textarea id="o_who"></textarea>
+  <label><span>Overlapping squares (ribua)</span><select id="o_join">
+    <option value="no">A. Do not join</option><option value="onebox">B. One box (towns overlapping the home square)</option>
+    <option value="once">C. Chain, each keeps its square</option><option value="peninei">D. Common square unless corners exceed the limit</option>
+    <option value="repeat">E. Squared again and again</option></select></label>
+  <label><span>Amah (cm)</span><input type="number" id="o_amah" step="0.1"></label>
+  <div class="row"><button data-amah="48">48 R' Chaim Na'eh</button><button data-amah="54">54 R' Moshe</button><button data-amah="57.6">57.6 Chazon Ish</button></div>
+  <label><span>House to house (amot, 398:6)</span><input type="number" id="o_gap" step="0.01"></label>
+  <label><span>Town to town (amot, 398:7)</span><input type="number" id="o_merge" step="0.01"></label>
+  <label><span>Techum (amot)</span><input type="number" id="o_techum" step="1"></label>
+  <label><span>Peninei corner limit (amot)</span><input type="number" id="o_pen" step="1"></label>
+  <label><span>Fewest buildings for a town</span><input type="number" id="o_min" step="1"></label>
+  <label><span>Smallest dwelling side (amot)</span><input type="number" id="o_min4" step="0.5"></label>
+  <label><span>Three villages (398:8)</span><input type="checkbox" id="o_tri"></label>
+  <label><span>Wide middle village</span><select id="o_wide" style="width:170px"><option value="noMerge">does not join (Tur, Chazon Ish)</option><option value="merge">joins (Gr"a)</option></select></label>
+  <label><span>Count buildings marked "not a dwelling"</span><input type="checkbox" id="o_all"></label>
+  <label><span>Walls you drew divide the city</span><input type="checkbox" id="o_walls" checked></label>
+  <div class="row"><button id="saveOp">Save opinion</button><button id="delOp">Delete</button><button id="expOp">Export all</button><button id="impOp">Import</button></div>
+
+  <h2>2. Where and what</h2>
+  <label><span>From (home)</span><select id="home"></select></label>
+  <label><span>Area computed</span><select id="area">
+    <option value="lw">Lakewood and neighbours (fast)</option><option value="mid">Lakewood to Howell and Toms River</option><option value="all">All data: Toms River to Freehold (slow)</option><option value="view">What the map shows now</option></select></label>
+  <button class="go" id="run">Compute</button> <button id="runAll">Compare all saved opinions</button>
+  <div id="result"></div>
+
+  <h2>3. Edit the data</h2>
+  <div class="muted">Pick a tool, then use it on the map. Edits are kept in this browser and go into every computation.</div>
+  <div class="row" id="tools">
+    <button data-tool="pan" class="on">Pan / inspect</button><button data-tool="cycle">Click: dwelling → not a dwelling → removed</button>
+    <button data-tool="boxNot">Box: mark not a dwelling</button><button data-tool="boxDel">Box: remove</button><button data-tool="boxRestore">Box: restore</button>
+    <button data-tool="add">Add a house</button><button data-tool="wall">Draw a wall</button><button data-tool="place">Add a place</button><button data-tool="home">Set home here</button>
+  </div>
+  <div class="muted" id="toolhelp"></div>
+  <div id="editcount" class="muted"></div>
+  <div class="row"><button id="undo">Undo</button><button id="clearEdits">Clear all edits</button><button id="expEd">Export edits</button><button id="impEd">Import edits</button></div>
+
+  <h2>4. Netz hanirah (computed earlier, online)</h2>
+  <div class="muted">Visible sunrise and sunset need the terrain horizon server, so they cannot be recomputed offline. These are the times computed on 4 December 2026 for each view, from the yeshiva. The tool above finds the highest dwelling ground for any opinion you set; send that point to be timed.</div>
+  <div id="netz"></div>
+  <input type="file" id="file" style="display:none">
+</div>
+<div id="mapwrap"><canvas id="map"></canvas><div id="status">Loading…</div><div id="tip"></div>
+<div id="legend"><span class="sw" style="background:#1e3a8a"></span>home city<br><span class="sw" style="background:#60a5fa"></span>joined by one box<br><span class="sw" style="background:#9ca3af"></span>other towns<br><span class="sw" style="background:#e7e5e4"></span>fewer than the minimum<br><span class="sw" style="background:#eef2f7;border:1px solid #ccc"></span>outside the area computed<br><span class="sw" style="background:#f97316"></span>not a dwelling (your edit)<br><span class="sw" style="background:#16a34a"></span>added house<br><span class="sw" style="border:2px dashed #1e3a8a"></span>square &nbsp;<span class="sw" style="border:2px dotted #047857"></span>techum<br><span class="sw" style="background:#dc2626"></span>your walls</div></div>
+<script id="pack" type="application/json">__PACK__</script>
+<script id="netzdata" type="application/json">__NETZ__</script>
+<script id="engine" type="text/plain">__ENGINE__</script>
+<script>
+// ---------------- data ----------------
+const PACK = JSON.parse(document.getElementById('pack').textContent), NETZ = JSON.parse(document.getElementById('netzdata').textContent);
+const LAT0 = PACK.lat0, LON0 = PACK.lon0, KX = 111320 * Math.cos(LAT0 * Math.PI / 180), KY = 110574;
+const toXY = (la, lo) => [(lo - LON0) * KX, (la - LAT0) * KY], toLL = (x, y) => [LAT0 + y / KY, LON0 + x / KX];
+const dec = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+const counts = dec(PACK.counts, Uint8Array), first = dec(PACK.first, Int32Array), deltas = dec(PACK.deltas, Int16Array), heights = dec(PACK.heights, Int16Array);
+const N0 = PACK.n, starts = new Uint32Array(N0 + 1); for (let i = 0; i < N0; i++) starts[i + 1] = starts[i] + counts[i];
+const XS = new Float32Array(starts[N0]), YS = new Float32Array(starts[N0]);
+{ let d = 0; for (let i = 0; i < N0; i++) { let x = first[2 * i], y = first[2 * i + 1]; XS[starts[i]] = x / 10; YS[starts[i]] = y / 10; for (let k = 1; k < counts[i]; k++) { x += deltas[d++]; y += deltas[d++]; XS[starts[i] + k] = x / 10; YS[starts[i] + k] = y / 10; } } }
+const BB = new Float32Array(N0 * 4), CX = new Float32Array(N0), CY = new Float32Array(N0);
+for (let i = 0; i < N0; i++) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9, sx = 0, sy = 0; for (let k = starts[i]; k < starts[i + 1]; k++) { const x = XS[k], y = YS[k]; a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); sx += x; sy += y; } BB.set([a, b, c, d], 4 * i); CX[i] = sx / counts[i]; CY[i] = sy / counts[i]; }
+// grid index of the original buildings (100 m cells)
+const G = 100, grid = new Map(); for (let i = 0; i < N0; i++) { const k = Math.floor(CX[i] / G) + ',' + Math.floor(CY[i] / G); (grid.get(k) ?? grid.set(k, []).get(k)).push(i); }
+const nearIdx = (x, y, r) => { const out = []; for (let gx = Math.floor((x - r) / G); gx <= Math.floor((x + r) / G); gx++) for (let gy = Math.floor((y - r) / G); gy <= Math.floor((y + r) / G); gy++) for (const i of grid.get(gx + ',' + gy) ?? []) out.push(i); return out; };
+const inPoly = (i, x, y) => { let c = false; for (let a = starts[i], b = starts[i + 1] - 1; a < starts[i + 1]; b = a++) { if ((YS[a] > y) !== (YS[b] > y) && x < (XS[b] - XS[a]) * (y - YS[a]) / (YS[b] - YS[a]) + XS[a]) c = !c; } return c; };
+const heightAt = (x, y) => { let best = null, bd = 1e9; for (const i of nearIdx(x, y, 300)) { const d = Math.hypot(CX[i] - x, CY[i] - y); if (d < bd) { bd = d; best = i; } } return best == null ? null : heights[best] / 10; };
+
+// ---------------- opinions ----------------
+const SOURCES = {
+  no: "Rav Elyashiv (Machaneh Yisrael 3:6), Rav Nissim Karelitz, Rav Belsky (cited, Gvul HaYam pp. 25–28 as summarized by R. Yair Hoffman); Rav Dovid Feinstein (cited, Mi-Darkei HaTechum; other reports say he joins).",
+  onebox: "No posek found who says it outright. Built as one reading of Rav Shlomo Miller's \"no new, bigger box\" (Gvul HaYam); it does not match his Lakewood ruling.",
+  once: "Rav Shlomo Miller (cited, Gvul HaYam: \"no new, bigger box\"). Fits his ruling that South Lakewood is one city with Lakewood.",
+  peninei: "Peninei Halacha, Shabbat 30:9 (read). The measure of the corner gap is our reading of his words.",
+  repeat: "Minchas Yitzchak 8:33 (read): \"מרבעין כולם\". Rav Yaakov and Rav Shmuel Kamenetsky and Rav Wosner join squares (cited, Gvul HaYam), without saying how far.",
+};
+const BASE = { amah: 48, gap: 70 + 2 / 3, merge: 141 + 1 / 3, techum: 2000, pen: 4000, min: 6, min4: 4, tri: false, wide: 'noMerge', all: false, walls: true };
+const BUILTIN = [
+  { id: 'A', name: 'A. Squares do not join (Rav Elyashiv)', join: 'no', who: SOURCES.no },
+  { id: 'B', name: 'B. One box', join: 'onebox', who: SOURCES.onebox },
+  { id: 'C', name: 'C. Chain of squares (Rav Shlomo Miller)', join: 'once', who: SOURCES.once },
+  { id: 'D', name: 'D. Common square within 4000 amot (Peninei Halacha)', join: 'peninei', who: SOURCES.peninei },
+  { id: 'E', name: 'E. Squared again and again (Minchas Yitzchak)', join: 'repeat', who: SOURCES.repeat },
+].map((o) => ({ ...BASE, ...o, builtin: true }));
+const LS = (k, v) => (v === undefined ? JSON.parse(localStorage.getItem('lwtech.' + k) ?? 'null') : localStorage.setItem('lwtech.' + k, JSON.stringify(v)));
+let saved = LS('opinions') ?? [];
+const allOps = () => [...BUILTIN.map((b) => saved.find((s) => s.id === b.id) ?? b), ...saved.filter((s) => !BUILTIN.some((b) => b.id === s.id))];
+const F = (id) => document.getElementById(id);
+function fillPreset(sel) { const s = F('preset'); s.innerHTML = allOps().map((o) => `<option value="${o.id}">${esc(o.name)}${saved.some((x) => x.id === o.id) ? ' *' : ''}</option>`).join(''); if (sel) s.value = sel; }
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function showOp(o) { F('o_name').value = o.name; F('o_who').value = o.who ?? ''; F('o_join').value = o.join; F('o_amah').value = o.amah; F('o_gap').value = +o.gap.toFixed(3); F('o_merge').value = +o.merge.toFixed(3); F('o_techum').value = o.techum; F('o_pen').value = o.pen; F('o_min').value = o.min; F('o_min4').value = o.min4; F('o_tri').checked = o.tri; F('o_wide').value = o.wide; F('o_all').checked = o.all; F('o_walls').checked = o.walls; }
+function readOp() { return { id: F('preset').value, name: F('o_name').value, who: F('o_who').value, join: F('o_join').value, amah: +F('o_amah').value, gap: +F('o_gap').value, merge: +F('o_merge').value, techum: +F('o_techum').value, pen: +F('o_pen').value, min: +F('o_min').value, min4: +F('o_min4').value, tri: F('o_tri').checked, wide: F('o_wide').value, all: F('o_all').checked, walls: F('o_walls').checked }; }
+F('preset').onchange = () => showOp(allOps().find((o) => o.id === F('preset').value));
+document.querySelectorAll('[data-amah]').forEach((b) => (b.onclick = () => (F('o_amah').value = b.dataset.amah)));
+F('saveOp').onclick = () => { const o = readOp(), cur = allOps().find((x) => x.id === o.id); const same = cur && cur.name === o.name; if (!same) o.id = 'u' + Date.now(); saved = saved.filter((s) => s.id !== o.id); saved.push(o); LS('opinions', saved); fillPreset(o.id); status(`Saved "${o.name}"`); };
+F('delOp').onclick = () => { const id = F('preset').value; saved = saved.filter((s) => s.id !== id); LS('opinions', saved); fillPreset(); showOp(allOps()[0]); status(BUILTIN.some((b) => b.id === id) ? 'Restored the built-in opinion' : 'Deleted'); };
+
+// ---------------- places, edits ----------------
+const PL0 = [{ id: 'yeshiva', name: 'The yeshiva (BMG)', at: [40.1007, -74.2202] }, { id: 'south', name: 'South Lakewood', at: [40.0830, -74.2150] }, { id: 'kimball', name: 'Kimball hospital', at: [40.0732, -74.2194] }, { id: 'brick', name: 'Brick hospital', at: [40.0766, -74.1330] }, { id: 'jackson', name: 'Jackson', at: [40.1005, -74.3560] }, { id: 'howell', name: 'Howell', at: [40.1426, -74.1900] }, { id: 'toms', name: 'Toms River', at: [39.9537, -74.1979] }, { id: 'freehold', name: 'Freehold', at: [40.2601, -74.2738] }];
+let ED = LS('edits') ?? { state: {}, added: [], walls: [], places: [] }, HISTORY = [];
+const places = () => [...PL0, ...ED.places];
+const saveEd = () => { LS('edits', ED); const s = Object.values(ED.state); F('editcount').textContent = `Edits: ${s.filter((v) => v === 1).length} not a dwelling, ${s.filter((v) => v === 2).length} removed, ${ED.added.length} added, ${ED.walls.length} walls, ${ED.places.length} places.`; fillHome(); draw(); };
+const snap = () => { HISTORY.push(JSON.stringify(ED)); if (HISTORY.length > 50) HISTORY.shift(); };
+function fillHome() { const s = F('home'), v = s.value; s.innerHTML = places().map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); s.value = places().some((p) => p.id === v) ? v : 'yeshiva'; }
+F('undo').onclick = () => { if (HISTORY.length) { ED = JSON.parse(HISTORY.pop()); saveEd(); } };
+F('clearEdits').onclick = () => { if (confirm('Clear every edit to the data (buildings, walls, places)?')) { snap(); ED = { state: {}, added: [], walls: [], places: [] }; saveEd(); } };
+const download = (name, obj) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' })); a.download = name; a.click(); };
+let pick = null; F('file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const j = JSON.parse(await f.text()); pick?.(j); e.target.value = ''; };
+F('expEd').onclick = () => download('lakewood-edits.json', ED);
+F('impEd').onclick = () => { pick = (j) => { snap(); ED = { state: {}, added: [], walls: [], places: [], ...j }; saveEd(); status('Edits imported'); }; F('file').click(); };
+F('expOp').onclick = () => download('lakewood-opinions.json', saved);
+F('impOp').onclick = () => { pick = (j) => { for (const o of j) { saved = saved.filter((s) => s.id !== o.id); saved.push(o); } LS('opinions', saved); fillPreset(); status(`${j.length} opinions imported`); }; F('file').click(); };
+
+// ---------------- map ----------------
+const cv = F('map'), cx = cv.getContext('2d'); let W = 0, H = 0, view = { x: 0, y: -1500, s: 0.06 }; // s: px per metre
+function resize() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); draw(); }
+const sx = (x) => W / 2 + (x - view.x) * view.s, sy = (y) => H / 2 - (y - view.y) * view.s, wx = (px) => view.x + (px - W / 2) / view.s, wy = (py) => view.y - (py - H / 2) / view.s;
+let RES = null; // last result: { cityOf: Int32Array over original buildings, addCity: [], home, homeSet:Set, joined:Set, squares, techums }
+let tool = 'pan', drag = null, wallDraft = null, boxDraft = null;
+function colorOf(i) { const st = ED.state[i]; if (st === 2) return null; if (st === 1 && !(RES?.op.all)) return '#f97316';
+  if (!RES) return '#9ca3af'; const A = RES.areaXY; if (CX[i] < A[0] || CX[i] > A[2] || CY[i] < A[1] || CY[i] > A[3]) return '#eef2f7'; const k = RES.cityOf[i]; if (k < 0) return '#e7e5e4'; if (k === RES.home) return '#1e3a8a'; if (RES.joined.has(k)) return '#60a5fa'; if (RES.inCity.has(k)) return '#3b82f6'; return '#9ca3af'; }
+function draw() {
+  if (!W) return; cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
+  const x0 = wx(0), x1 = wx(W), y0 = wy(H), y1 = wy(0), poly = view.s > 0.25;
+  for (const i of nearIdx((x0 + x1) / 2, (y0 + y1) / 2, Math.max(x1 - x0, y1 - y0) / 2 + 100)) {
+    if (CX[i] < x0 - 50 || CX[i] > x1 + 50 || CY[i] < y0 - 50 || CY[i] > y1 + 50) continue;
+    const c = colorOf(i); if (!c) { if (poly) { cx.strokeStyle = '#ef4444'; cx.setLineDash([2, 2]); cx.beginPath(); for (let k = starts[i]; k < starts[i + 1]; k++) (k === starts[i] ? cx.moveTo : cx.lineTo).call(cx, sx(XS[k]), sy(YS[k])); cx.closePath(); cx.stroke(); cx.setLineDash([]); } continue; }
+    cx.fillStyle = c;
+    if (poly) { cx.beginPath(); for (let k = starts[i]; k < starts[i + 1]; k++) (k === starts[i] ? cx.moveTo : cx.lineTo).call(cx, sx(XS[k]), sy(YS[k])); cx.closePath(); cx.fill(); }
+    else { const z = Math.max(1.2, Math.sqrt(Math.max(4, (BB[4 * i + 2] - BB[4 * i]) * (BB[4 * i + 3] - BB[4 * i + 1]))) * view.s); cx.fillRect(sx(CX[i]) - z / 2, sy(CY[i]) - z / 2, z, z); }
+  }
+  ED.added.forEach((a, j) => { const [x, y] = toXY(...a.at), h = 5 * view.s; const k = RES?.addCity?.[j]; cx.fillStyle = k != null && k === RES.home ? '#1e3a8a' : '#16a34a'; cx.fillRect(sx(x) - Math.max(2, h), sy(y) - Math.max(2, h), Math.max(4, 2 * h), Math.max(4, 2 * h)); });
+  const rect = (q, col, dash, w) => { const [a, b] = toXY(q.south, q.west), [c, d] = toXY(q.north, q.east); cx.strokeStyle = col; cx.lineWidth = w; cx.setLineDash(dash); cx.strokeRect(sx(a), sy(d), (c - a) * view.s, (d - b) * view.s); cx.setLineDash([]); cx.lineWidth = 1; };
+  if (RES) { for (const t of RES.techums) rect(t, '#047857', [2, 3], 1.5); for (const q of RES.squares) rect(q, '#1e3a8a', [8, 4], 2); rect(RES.area, '#a8a29e', [1, 4], 1); }
+  cx.strokeStyle = '#dc2626'; cx.lineWidth = 3; for (const w of [...ED.walls, ...(wallDraft ? [wallDraft] : [])]) { cx.beginPath(); w.forEach((p, k) => { const [x, y] = toXY(...p); (k ? cx.lineTo : cx.moveTo).call(cx, sx(x), sy(y)); }); cx.stroke(); } cx.lineWidth = 1;
+  if (boxDraft) { cx.strokeStyle = '#111'; cx.setLineDash([4, 3]); cx.strokeRect(Math.min(boxDraft[0], boxDraft[2]), Math.min(boxDraft[1], boxDraft[3]), Math.abs(boxDraft[2] - boxDraft[0]), Math.abs(boxDraft[3] - boxDraft[1])); cx.setLineDash([]); }
+  cx.font = '600 12px Segoe UI'; for (const p of places()) { const [x, y] = toXY(...p.at); const home = p.id === F('home').value; cx.fillStyle = home ? '#dc2626' : '#111'; cx.beginPath(); cx.arc(sx(x), sy(y), home ? 6 : 4, 0, 7); cx.fill(); cx.lineWidth = 3; cx.strokeStyle = '#fff'; cx.strokeText(p.name, sx(x) + 8, sy(y) + 4); cx.fillText(p.name, sx(x) + 8, sy(y) + 4); cx.lineWidth = 1; }
+  if (RES?.high) for (const [h, col] of [[RES.high, '#b45309'], [RES.highNear, '#7c2d12']]) { if (!h) continue; const [x, y] = toXY(...h.at); cx.fillStyle = col; star(sx(x), sy(y)); }
+  // scale bar
+  const m = [10, 50, 100, 500, 1000, 2000, 5000, 10000].find((v) => v * view.s > 70) ?? 10000; cx.fillStyle = '#111'; cx.fillRect(12, H - 22, m * view.s, 3); cx.fillText(m >= 1000 ? `${m / 1000} km` : `${m} m`, 12, H - 28);
+}
+function star(x, y) { cx.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 4 : 10, a = -Math.PI / 2 + k * Math.PI / 5; cx.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } cx.closePath(); cx.fill(); cx.strokeStyle = '#fff'; cx.stroke(); }
+const hit = (x, y) => nearIdx(x, y, 60).find((i) => x >= BB[4 * i] && x <= BB[4 * i + 2] && y >= BB[4 * i + 1] && y <= BB[4 * i + 3] && inPoly(i, x, y));
+const HELP = { pan: 'Drag to move, wheel to zoom. Hover a building to see its height and town.', cycle: 'Click a building: dwelling → not a dwelling → removed → dwelling.', boxNot: 'Drag a box: every building inside is marked "not a dwelling".', boxDel: 'Drag a box: every building inside is removed.', boxRestore: 'Drag a box: every building inside is restored.', add: 'Click to add a 10 × 10 m house.', wall: 'Click points along a wall (a highway, a river); double-click to finish. Joins across it are refused.', place: 'Click to add a named place to test.', home: 'Click: the home point moves here (a new place "Home").' };
+document.querySelectorAll('[data-tool]').forEach((b) => (b.onclick = () => { tool = b.dataset.tool; document.querySelectorAll('[data-tool]').forEach((x) => x.classList.toggle('on', x === b)); F('toolhelp').textContent = HELP[tool]; cv.style.cursor = tool === 'pan' ? 'grab' : 'crosshair'; }));
+cv.addEventListener('wheel', (e) => { e.preventDefault(); const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, X = wx(px), Y = wy(py); view.s *= Math.exp(-e.deltaY * 0.0015); view.s = Math.min(20, Math.max(0.01, view.s)); view.x = X - (px - W / 2) / view.s; view.y = Y + (py - H / 2) / view.s; draw(); }, { passive: false });
+cv.addEventListener('mousedown', (e) => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; drag = { px, py, x: view.x, y: view.y, moved: false }; if (tool.startsWith('box')) boxDraft = [px, py, px, py]; });
+window.addEventListener('mousemove', (e) => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  if (drag) { if (Math.hypot(px - drag.px, py - drag.py) > 3) drag.moved = true; if (boxDraft) { boxDraft[2] = px; boxDraft[3] = py; draw(); } else if (tool === 'pan' || tool === 'wall' && false) { view.x = drag.x - (px - drag.px) / view.s; view.y = drag.y + (py - drag.py) / view.s; draw(); } else if (drag.moved && tool !== 'wall') { view.x = drag.x - (px - drag.px) / view.s; view.y = drag.y + (py - drag.py) / view.s; draw(); } return; }
+  if (e.target !== cv) { F('tip').style.display = 'none'; return; }
+  const i = hit(wx(px), wy(py)), tip = F('tip');
+  if (i == null) { tip.style.display = 'none'; return; }
+  const k = RES?.cityOf[i], st = ED.state[i];
+  tip.innerHTML = `ground ${(heights[i] / 10).toFixed(1)} m · ${st === 1 ? 'not a dwelling' : st === 2 ? 'removed' : 'dwelling'}${RES ? ` · ${k < 0 ? 'not in a town' : k === RES.home ? 'home city' : RES.joined.has(k) ? 'joined (one box)' : RES.inCity.has(k) ? 'home city' : `town of ${RES.sizes[k]} buildings`}` : ''}`;
+  tip.style.left = px + 14 + 'px'; tip.style.top = py + 10 + 'px'; tip.style.display = 'block'; });
+window.addEventListener('mouseup', (e) => { if (!drag) return; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, X = wx(px), Y = wy(py), moved = drag.moved; drag = null;
+  if (boxDraft) { const [a, b, c, d] = boxDraft; boxDraft = null; if (Math.abs(c - a) > 4) { snap(); const xa = wx(Math.min(a, c)), xb = wx(Math.max(a, c)), ya = wy(Math.max(b, d)), yb = wy(Math.min(b, d)); let n = 0;
+      for (const i of nearIdx((xa + xb) / 2, (ya + yb) / 2, Math.max(xb - xa, yb - ya) / 2 + 50)) if (CX[i] >= xa && CX[i] <= xb && CY[i] >= ya && CY[i] <= yb) { n++; if (tool === 'boxRestore') delete ED.state[i]; else ED.state[i] = tool === 'boxNot' ? 1 : 2; }
+      if (tool === 'boxRestore' || tool === 'boxDel') ED.added = ED.added.filter((h) => { const [x, y] = toXY(...h.at); return !(x >= xa && x <= xb && y >= ya && y <= yb); });
+      status(`${n} buildings changed`); saveEd(); } else draw(); return; }
+  if (moved || e.target !== cv) return;
+  const ll = toLL(X, Y);
+  if (tool === 'cycle') { const i = hit(X, Y); if (i != null) { snap(); const v = ((ED.state[i] ?? 0) + 1) % 3; if (v) ED.state[i] = v; else delete ED.state[i]; saveEd(); } }
+  else if (tool === 'add') { snap(); ED.added.push({ at: ll, h: heightAt(X, Y) }); saveEd(); }
+  else if (tool === 'wall') { if (!wallDraft) wallDraft = []; wallDraft.push(ll); draw(); }
+  else if (tool === 'place') { const nm = prompt('Name of this place'); if (nm) { snap(); ED.places.push({ id: 'p' + Date.now(), name: nm, at: ll }); saveEd(); } }
+  else if (tool === 'home') { snap(); ED.places = ED.places.filter((p) => p.id !== 'home'); ED.places.push({ id: 'home', name: 'Home', at: ll }); saveEd(); F('home').value = 'home'; draw(); } });
+cv.addEventListener('dblclick', () => { if (tool === 'wall' && wallDraft) { wallDraft.pop(); if (wallDraft.length >= 2) { snap(); ED.walls.push(wallDraft); } wallDraft = null; saveEd(); } });
+F('home').onchange = () => draw();
+
+// ---------------- engine (in a worker) ----------------
+const ENGINE = document.getElementById('engine').textContent;
+const WORKER = ENGINE + `
+let BUILD = null;
+self.onmessage = (e) => { const m = e.data; try {
+  if (m.type === 'data') { BUILD = m; return; }
+  const { op, area, edits, home, places } = m, D = BUILD, AM = op.amah / 100;
+  const buildings = [], orig = [];
+  for (let i = 0; i < D.n; i++) { if (D.cx[i] < area[0] || D.cx[i] > area[2] || D.cy[i] < area[1] || D.cy[i] > area[3]) continue; const st = edits.state[i]; if (st === 2) continue;
+    const ring = []; for (let k = D.starts[i]; k < D.starts[i + 1]; k++) ring.push([D.lat0 + D.ys[k] / D.ky, D.lon0 + D.xs[k] / D.kx]);
+    buildings.push({ ring, tag: 'yes', dwelling: st === 1 ? false : true }); orig.push(i); }
+  const addAt = buildings.length;
+  edits.added.forEach((a) => { const [la, lo] = a.at, dy = 5 / 110574, dx = 5 / (111320 * Math.cos(la * Math.PI / 180)); buildings.push({ ring: [[la - dy, lo - dx], [la - dy, lo + dx], [la + dy, lo + dx], [la + dy, lo - dx]], tag: 'yes', dwelling: true }); });
+  const join = op.join === 'onebox' ? 'no' : op.join;
+  const r = halachicCities(buildings, D.lat0, D.lon0, { amah: AM, ribuaJoins: join, triangle: op.tri, triangleWideMiddle: op.wide, dwellingsOnly: !op.all, minBuildings: op.min, gapAmot: op.gap, mergeAmot: op.merge, techumAmot: op.techum, penineiAmot: op.pen, minAmot: op.min4, barriers: op.walls ? edits.walls : [] });
+  const cityOf = new Int32Array(D.n).fill(-1), addCity = [];
+  r.cities.forEach((c, k) => { for (const b of c.members) { if (b < addAt) cityOf[orig[b]] = k; else addCity[b - addAt] = k; } });
+  const hk = cityAt(r, home[0], home[1], 600);
+  if (hk < 0) { self.postMessage({ type: 'done', cityOf, addCity, home: -1, sizes: r.cities.map((c) => c.members.length) }); return; }
+  let ks, squares, members, ribua, techum;
+  if (op.join === 'onebox') { const o = oneBoxCity(r, hk); ks = o.cities; squares = o.squares; members = o.members; ribua = o.ribua; techum = o.techum; }
+  else { const c = r.cities[hk]; ks = [hk]; squares = op.join === 'no' ? [c.ribua] : (c.squares ?? [c.ribua]); members = c.members; ribua = c.ribua; techum = c.techum; }
+  const F = r.frame, T = op.techum * AM, inSq = (p) => { const [x, y] = F.to(p[0], p[1]); return squares.some((sq) => { const [a, b] = F.to(sq.south, sq.west), [c, d] = F.to(sq.north, sq.east); return x >= a - T && x <= c + T && y >= b - T && y <= d + T; }); };
+  const kset = new Set(ks), stat = places.map((p) => { const k = cityAt(r, p.at[0], p.at[1], 600); return { id: p.id, st: k >= 0 && kset.has(k) ? 'same city' : inSq(p.at) ? 'within the techum' : 'beyond the techum' }; });
+  const techums = squares.length > 400 ? [techum] : squares.map((q) => { const [a, b] = F.to(q.south, q.west), [c, d] = F.to(q.north, q.east), s = F.from([a - T, b - T]), n = F.from([c + T, d + T]); return { south: s[0], west: s[1], north: n[0], east: n[1] }; });
+  self.postMessage({ type: 'done', cityOf, addCity, home: hk, ks, members: members.map((b) => (b < addAt ? orig[b] : -1 - (b - addAt))), squares: squares.length > 400 ? [ribua] : squares, nSquares: squares.length, ribua, techum, techums, stat, sizes: r.cities.map((c) => c.members.length) });
+} catch (err) { self.postMessage({ type: 'error', message: String(err && err.stack || err) }); } };`;
+const worker = new Worker(URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' })));
+worker.onerror = (e) => status('Engine error: ' + (e.message || 'the worker could not start'));
+worker.postMessage({ type: 'data', n: N0, starts, xs: XS, ys: YS, cx: CX, cy: CY, lat0: LAT0, lon0: LON0, kx: KX, ky: KY });
+const AREAS = { lw: [-9000, -5500, 6500, 5500], mid: [-14000, -17000, 9000, 6000], all: null };
+const areaNow = () => { const v = F('area').value; if (v === 'view') return [wx(0), wy(H), wx(W), wy(0)]; return AREAS[v] ?? [-1e9, -1e9, 1e9, 1e9]; };
+const runOne = (op) => new Promise((res, rej) => { const home = places().find((p) => p.id === F('home').value).at, area = areaNow(), t0 = performance.now();
+  worker.onmessage = (e) => (e.data.type === 'error' ? rej(new Error(e.data.message)) : res({ ...e.data, op, area, ms: performance.now() - t0, homeAt: home })); worker.onerror = (e) => rej(new Error(e.message || 'the engine could not start'));
+  worker.postMessage({ type: 'run', op, area, edits: ED, home, places: places() }); });
+function finish(R) {
+  const [a, b, c, d] = R.area, s = toLL(Math.max(a, -1e6), Math.max(b, -1e6)), n = toLL(Math.min(c, 1e6), Math.min(d, 1e6));
+  const dataBox = { south: Math.max(s[0], PACK.area[0]), west: Math.max(s[1], PACK.area[1]), north: Math.min(n[0], PACK.area[2]), east: Math.min(n[1], PACK.area[3]) };
+  const inCity = new Set(R.ks ?? []), joined = new Set(R.op.join === 'onebox' ? (R.ks ?? []).slice(1) : []);
+  let high = null, highNear = null; const [hx, hy] = toXY(...R.homeAt), lim = R.op.techum * R.op.amah / 100;
+  for (const i of R.members ?? []) { let g, x, y; if (i >= 0) { g = heights[i] / 10; x = CX[i]; y = CY[i]; } else { const h = ED.added[-1 - i]; if (h.h == null) continue; g = h.h; [x, y] = toXY(...h.at); }
+    if (!high || g > high.g) high = { g, at: toLL(x, y) }; if (Math.hypot(x - hx, y - hy) <= lim && (!highNear || g > highNear.g)) highNear = { g, at: toLL(x, y) }; }
+  const edge = R.ribua && (R.ribua.south - dataBox.south < 0.004 || dataBox.north - R.ribua.north < 0.004 || R.ribua.west - dataBox.west < 0.005 || dataBox.east - R.ribua.east < 0.005);
+  return { ...R, inCity, joined, high, highNear, edge, area: dataBox, areaXY: R.area, homeIdx: R.home };
+}
+const ST = { 'same city': ['ok', 'same city'], 'within the techum': ['mid', 'within the techum'], 'beyond the techum': ['no', 'beyond the techum'] };
+const km = (q) => `${((q.north - q.south) * 110.57).toFixed(1)} × ${((q.east - q.west) * KX / 1000).toFixed(1)} km`;
+const llt = (p) => `${p[0].toFixed(5)}, ${p[1].toFixed(5)}`;
+F('run').onclick = async () => { const op = readOp(); F('run').disabled = true; status(`Computing "${op.name}"…`);
+  try { const R = finish(await runOne(op)); RES = { ...R, home: R.homeIdx }; draw();
+    if (R.homeIdx < 0) { F('result').innerHTML = '<p class="no">The home point is not within reach of any town.</p>'; return; }
+    const hm = places().find((p) => p.id === F('home').value);
+    F('result').innerHTML = `<table><tr><th colspan="2">${esc(op.name)}, from ${esc(hm.name)}</th></tr>
+<tr><td>Buildings in the city</td><td><b>${R.members.length.toLocaleString()}</b>${R.op.join === 'onebox' ? ` in ${R.ks.length} towns` : ''}</td></tr><tr><td>Squares</td><td>${R.nSquares}</td></tr><tr><td>Extent</td><td>${km(R.ribua)}</td></tr>
+${R.edge ? '<tr><td colspan="2" class="no">The city reaches the edge of the area computed: it is larger ("and beyond"). Choose a larger area.</td></tr>' : ''}
+${R.stat.filter((s) => s.id !== F('home').value).map((s) => `<tr><td>${esc(places().find((p) => p.id === s.id).name)}</td><td class="${ST[s.st][0]}">${ST[s.st][1]}</td></tr>`).join('')}
+<tr><td>Highest dwelling ground, whole city</td><td>${R.high ? `${R.high.g.toFixed(1)} m at ${llt(R.high.at)}` : '—'}</td></tr>
+<tr><td>Highest within ${R.op.techum} amot of home</td><td>${R.highNear ? `${R.highNear.g.toFixed(1)} m at ${llt(R.highNear.at)}` : '—'}</td></tr></table>
+<div class="muted">${(R.ms / 1000).toFixed(1)} s. Squares dashed blue, techum dotted green. Stars: highest ground (brown: whole city; dark: within ${R.op.techum} amot).</div>`;
+    status(`Done in ${(R.ms / 1000).toFixed(1)} s`);
+  } catch (e) { status('Error: ' + e.message); console.error(e); } finally { F('run').disabled = false; } };
+F('runAll').onclick = async () => { F('runAll').disabled = true; const rows = [];
+  try { for (const op of allOps()) { status(`Computing "${op.name}"…`); const R = finish(await runOne(op)); rows.push(R); }
+    const pl = places().filter((p) => p.id !== F('home').value);
+    F('result').innerHTML = `<table><tr><th>Opinion</th><th>Bldgs</th>${pl.map((p) => `<th>${esc(p.name)}</th>`).join('')}<th>Highest</th></tr>${rows.map((R) => `<tr><td>${esc(R.op.name)}${R.edge ? ' <span class="no">(and beyond)</span>' : ''}</td><td>${R.homeIdx < 0 ? '—' : R.members.length.toLocaleString()}</td>${pl.map((p) => { const s = R.stat?.find((x) => x.id === p.id); return s ? `<td class="${ST[s.st][0]}">${ST[s.st][1]}</td>` : '<td>—</td>'; }).join('')}<td>${R.high ? R.high.g.toFixed(0) + ' m' : '—'}</td></tr>`).join('')}</table><div class="muted">Each opinion with its own settings; the same data edits and home point.</div>`;
+    status('Comparison done'); } catch (e) { status('Error: ' + e.message); } finally { F('runAll').disabled = false; } };
+function status(t) { F('status').textContent = t; }
+
+// ---------------- netz table ----------------
+(function () {
+  const base = NETZ.vantages[0], clock = (ms) => (ms ? new Date(ms).toLocaleTimeString('en-US', { timeZone: 'America/New_York' }) : '—');
+  const avg = (v, ev) => { const d = v.days.map((x, i) => (x[ev] && base.days[i][ev] ? (x[ev] - base.days[i][ev]) / 1000 : NaN)).filter(Number.isFinite); return Math.round(d.reduce((a, b) => a + b, 0) / d.length); };
+  const sg = (s) => (s > 0 ? '+' : '') + s;
+  let h = `<table><tr><th>#</th><th>Views</th><th>Ground</th><th>Sunrise vs (1)</th><th>Sunset</th></tr>${NETZ.vantages.map((v, i) => `<tr><td>(${i + 1})</td><td>${v.labs.join('; ')}</td><td>${v.g.toFixed(0)} m<br><span class="muted">${llt(v.at)}</span></td><td>${i ? sg(avg(v, 'rise')) + ' s' : '0'}</td><td>${i ? sg(avg(v, 'set')) + ' s' : '0'}</td></tr>`).join('')}</table>`;
+  h += `<details><summary>Sunrise and sunset on the 21st of each month, 2027</summary><table><tr><th>Date</th>${NETZ.vantages.map((v, i) => `<th>(${i + 1})</th>`).join('')}</tr>${NETZ.vantages[0].days.map((d, j) => d.date.endsWith('/21') ? `<tr><td>${d.date}</td>${NETZ.vantages.map((v) => `<td>${clock(v.days[j].rise)}<br>${clock(v.days[j].set)}</td>`).join('')}</tr>` : '').join('')}</table></details>`;
+  F('netz').innerHTML = h;
+})();
+// ---------------- start ----------------
+fillPreset('A'); showOp(allOps()[0]); fillHome(); window.addEventListener('resize', resize); resize(); saveEd(); F('toolhelp').textContent = HELP.pan;
+status(`Ready: ${N0.toLocaleString()} buildings. Pick an opinion and press Compute.`);
+// a link ending #run=B (or #runAll) computes on opening
+{ const m = location.hash.match(/run=(\w+)/); if (m && allOps().some((o) => o.id === m[1])) { F('preset').value = m[1]; showOp(allOps().find((o) => o.id === m[1])); F('run').click(); } else if (location.hash === '#runAll') F('runAll').click(); }
+</script></body></html>
