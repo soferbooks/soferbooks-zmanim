@@ -250,8 +250,9 @@ practical techum borders of Israeli cities. Below is what I checked.
   - No eruv techumin needed: Givatayim, Ramat Gan, Ramat Efal, Tel HaShomer hospital.
   - With an eruv techumin: Tel Aviv, Holon, Bat Yam, Kiryat Ono, Ganei Tikva, Yehud, Savyon, Petach Tikva. The page
     adds "תתכן אפשרות הליכה ללא עירוב תחומין בחלק מן המקרים".
-  - **A calibration target:** under view A at Chazon Ish's amah, Bnei Brak's city should reach Givatayim, Ramat Gan and
-    Ramat Efal (or their techum should take them in), but not Tel Aviv west of the Ayalon or Petach Tikva.
+  - **A calibration target:** under view A, Bnei Brak's city should reach Givatayim, Ramat Gan and Ramat Efal (or their
+    techum should take them in), but not Tel Aviv west of the Ayalon or Petach Tikva. The full table of cities is
+    below.
 - **Tel Aviv split by the Ayalon; squares that meet do not join** (Dirshu, Me'oros HaDaf HaYomi,
   https://www.dirshu.co.il/520887/):
   - The Kozhnitzer Rebbe asked Rav Elyashiv about walking between Bnei Brak and Tel Aviv.
@@ -275,16 +276,67 @@ practical techum borders of Israeli cities. Below is what I checked.
 - **Elad to Petach Tikva** (Shoresh, R. Yaniv Chanya, 2007, https://www.shoresh.org.il/spages/shut/shut2867.htm):
   forbidden, with "כמה וכמה תחומי שבת" between them. He measures the techum from about 30 m beyond the last house.
 
-**Not checked (Gemini's word only):**
+**Read at the source on 6 Dec 2026 (these were Gemini's word only before):**
 
-- Petach HaEruv (files.daf-yomi.com PDF): Jerusalem is several cities (Ramot, Ramat Shlomo). Bar Yochai is almost all
-  within Meron's techum. Ohr HaGanuz is more than 2000 amot from Meron, and how much of it falls inside depends on the
-  way of squaring.
-- Asif 111.pdf: Ramot and Har Nof are not joined to Jerusalem by a run of houses. Pisgat Ze'ev joined Neve Yaakov to
-  French Hill when it was settled in 5745.
+- **Petach HaEruv** (Moked HaEruv HaShechunati, Bnei Brak, summer 5777; anonymous; it says "אין ללמוד הלכה למעשה
+  מחוברת זו"):
+  - p. 143: the 70 amot are measured from the house (34 m by Rav Chaim Na'eh, 40.6 m by the Chazon Ish). Wide roads with
+    grass strips (64–81 m) commonly split a city. The Ayalon is about 90 m at its narrowest, so Rav Elyashiv (in Dror
+    Yikra) held Tel Aviv is two cities. Jerusalem is split into several cities: Ramot, Ramat Shlomo, and even Givat
+    Shaul and Bayit Vegan from the centre, Geula and Ezras Torah. It refers to the booklets "דרך התחומין" 1–3.
+  - p. 89: people wrongly walk from Bnei Brak to Petach Tikva, from Ramot to the city, and from Givat Shaul to Geula.
+    Guard booths built only to extend the techum do not count (Sha'arei Teshuva 398:6).
+  - p. 111: Kiryat Ariel (in Dror Yikra) suggests placing an eruv in the neighbouring city, so that whole city counts as
+    4 amot.
+  - pp. 141, 144: Bar Yochai is almost all within Meron's techum; Meron is about 1.5 km long. Ohr HaGanuz is more than
+    2000 amot away; squared by the local eruv's shape part of it falls in the corner, by the directions of the world
+    only a little.
+- **Asif 9, pp. 99–166** (R. Avraham Yeshaya Shapira, "חיבורי ערים ומקומות לתחומי‑שבת בזמנינו לדעת החזו"א"):
+  - The Chazon Ish measured Tel Aviv's techum with a 57.6 cm amah (70⅔ amot = 40.6 m, 141⅓ = 81.2 m).
+  - Factories, offices and shops are not dwellings unless they have a permanent eating place. Most today have a dining
+    room or a managers' eating room, and then the whole building counts. (This tempers Kiryat Ariel p. 117 above.)
+- **Asif 111.pdf** is about Purim in Jerusalem's new neighbourhoods (Neve Yaakov and Pisgat Ze'ev joined by a run of
+  houses, even non-Jewish ones; Ramot; Har Nof by industrial buildings; Ramat Shlomo), not techum. It uses the same
+  70⅔ geometry, so it is a cross-check, not a ruling on techum.
+- **eruv.org.il** (HaMachon HaOlami LeEruvin, with "ערבתם – הועד לענייני תחום שבת"). Its general pages:
+  - Amah: "הדעה המקובלת היא שיטת ר' חיים נאה" (48 cm), stricter by the Chazon Ish (57.6 cm) where possible.
+  - A town is a run of at least 3 houses within 70⅔ amot; a bigger gap makes two cities. "נחל הירקון בתל אביב מחלק את
+    הצד הצפוני של תל אביב מצידה הדרומי". A neighbourhood cut off by more than 71 m (141⅓ amot) is its own city, even
+    where it joins others by an eruv (Shulchan Aruch 398:6).
+  - Squaring: poskim dispute whether the square follows the city's own borders or the directions of the world.
+  - The techum is measured from the last house or from the end of the karpef (70⅔ amot); both views are given.
+  - If the 2000 amot end in the middle of another town, one stops there, even if that town is walled or has an eruv
+    (Shulchan Aruch 408:1, Mishnah Berurah 8).
+- **eruv.org.il city lists** (walking FROM the first city; X = forbidden even with an eruv techumin, E = with an eruv
+  techumin, F = free):
+
+  | From | Free | With an eruv techumin | Forbidden |
+  |---|---|---|---|
+  | Bnei Brak | Givatayim, Ramat Gan, Ramat Efal, Tel HaShomer | Tel Aviv, Holon, Bat Yam, Kiryat Ono, Ganei Tikva, Yehud, Savyon, Petach Tikva | |
+  | Givatayim | Ramat Gan, Bnei Brak | Tel Aviv, Holon, Bat Yam, Kiryat Ono, Ganei Tikva, Yehud, Savyon, Petach Tikva | |
+  | Tel Aviv | from section A (site map): Holon, Bat Yam | Bnei Brak, Ramat Gan, Givatayim, Kiryat Ono, Ganei Tikva, Yehud, Savyon, Rishon LeZion, HaKfar HaYarok; Petach Tikva from the east side (only part of it from the west side); part of Holon and Bat Yam from sections B–D | |
+  | Holon / Bat Yam | each other, Tel Aviv section A | Tel Aviv sections B–D, Bnei Brak, Ramat Gan, Givatayim, Kiryat Ono, Ganei Tikva, Yehud, Savyon, Petach Tikva, Rishon LeZion | |
+  | Petach Tikva | Kfar Ma'as, Gat Rimon | Tel Aviv, Bnei Brak, Yehud, Kiryat Ono, Ganei Tikva, Nehalim, Ramat Gan, Givatayim, Holon, Bat Yam | Rishon LeZion |
+  | Kiryat Ono, Yehud, Savyon, Ganei Tikva, Kfar Ma'as, Gat Rimon | one another | Petach Tikva, Bnei Brak, Ramat Gan, Givatayim, Or Yehuda, Nehalim, Tel Aviv, Holon, Bat Yam | |
+  | Ramat Efal, Kfar Azar | Tel HaShomer | Petach Tikva, Bnei Brak, Ramat Gan, Givatayim, Nehalim, Tel Aviv, Holon, Bat Yam (Ramat Efal also Or Yehuda) | Ramat HaSharon, Rishon LeZion |
+  | Tel HaShomer (Sheba) | Ramat Efal | Ramat Gan, Bnei Brak, Givatayim, Kiryat Ono, Ganei Tikva, Tel Aviv, Or Yehuda | Rishon LeZion |
+  | Or Yehuda | | Tel HaShomer hospital, Kiryat Ono, Yehud, Ganei Tikva, Bnei Brak, Givatayim, Tel Aviv, Ramat Gan, Holon, Bat Yam | Kfar Chabad (a Q&A page repeats: not even with an eruv) |
+  | Herzliya (centre), Ramat HaSharon | each other, HaKfar HaYarok | Hod HaSharon | |
+  | Rishon LeZion | | central Tel Aviv, from Ramat Eliyahu, Neve Yam and Neve Hof | |
+  | Ramla | RamLOD junction, Yashresh, most of Matzliach, part of Lod | Lod, Nir Tzvi, Assaf Harofeh, Ahisamakh, Tzrifin, Netzer Sereni | Kiryat Ekron, Kaplan hospital |
+  | Small places | Adora: Ein Adora. Biankini: Kalia and Neve Midbar beaches | Tsor'a: Beit Shemesh, Yish'i. Shadmot Dvora: Kfar Tavor. Adora: Telem. Beit Meir: Shoresh. Biankini: Beit HaArava | Mevo Choron: Modi'in, Sha'alvim. Beit Meir: Shoeva. Biankini: Kibbutz Kalia |
+
+  - The lists are not symmetric, as expected when the techum is measured from each city's own square: Bnei Brak walks
+    free to Tel HaShomer, but Tel HaShomer needs an eruv for Bnei Brak. The site does not give its gaps or method
+    ("מאחורי הקלעים נעשים חישובים רבים"), so these are results to test against, not a method.
+  - The Tel Aviv section map (A–D) is referred to but was not found on the page.
+
+**Still not checked:**
+
 - din.org.il, 13 Oct 2020: Givat Ze'ev is beyond Ramot's techum. The page returned 403.
 - Mevaseret Zion's religious council: the techum is measured from the outermost houses.
 - The Asif article on Bnei Brak, Givat Shmuel and Kiryat Ono (see section 11).
+- The booklets "דרך התחומין" 1–3, which Petach HaEruv relies on.
 
 ---
 
