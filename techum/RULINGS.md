@@ -238,6 +238,54 @@ Each item below says what I checked it against.
   1. **Which buildings count.** The Asif article, if confirmed, would leave out shops, offices and factories.
   2. **Growing a city from its square** (פגום לפגום, Peninei Harchavot 30:8c). This is not modelled yet.
 
+## 12. Israeli cities: practical borders (Gemini follow-up, checked 6 Dec 2026)
+
+A second Gemini conversation (shared 6 Dec 2026) repeats the report in section 11, then answers a follow-up on the
+practical techum borders of Israeli cities. Below is what I checked.
+
+**Read at the source:**
+
+- **Bnei Brak, walking out of the city** (eruv.org.il, city page, compiled with the techum committee "ערבתם",
+  https://eruv.org.il/cities/בני-ברק/). It applies only to walking from Bnei Brak, not to walking into it:
+  - No eruv techumin needed: Givatayim, Ramat Gan, Ramat Efal, Tel HaShomer hospital.
+  - With an eruv techumin: Tel Aviv, Holon, Bat Yam, Kiryat Ono, Ganei Tikva, Yehud, Savyon, Petach Tikva. The page
+    adds "תתכן אפשרות הליכה ללא עירוב תחומין בחלק מן המקרים".
+  - **A calibration target:** under view A at Chazon Ish's amah, Bnei Brak's city should reach Givatayim, Ramat Gan and
+    Ramat Efal (or their techum should take them in), but not Tel Aviv west of the Ayalon or Petach Tikva.
+- **Tel Aviv split by the Ayalon; squares that meet do not join** (Dirshu, Me'oros HaDaf HaYomi,
+  https://www.dirshu.co.il/520887/):
+  - The Kozhnitzer Rebbe asked Rav Elyashiv about walking between Bnei Brak and Tel Aviv.
+  - Taking the Ayalon as splitting Tel Aviv into two cities, the two parts' squares meet. Rav Elyashiv ruled "יש להניח
+    עירובי תחומין עבור המעוניינים ללכת בין שני חלקי העיר".
+  - Further discussion: Beis Aharon V'Yisrael 101 (5762) and 118 (5765), the second a teshuva of R. A. Bookwald. Not seen.
+  - This is a first-hand report of Rav Elyashiv applying view A to a real city.
+  - **Kiryat Ariel p. 117**, cited there: industrial zones at a city's edge do not join the city, so the built shape
+    and the halachic shape often differ, and maps alone are not enough. This bears on our counting every building.
+- **Gush Dan, and the eruv as a wall** (din.org.il, 4 Dec 2020, https://din.org.il/2020/12/04/תחום-שבת-9/):
+  - Poskim dispute whether the Ayalon splits Gush Dan in two. One may walk in eastern Tel Aviv and all of Bnei Brak,
+    Ramat Gan and Givatayim; crossing the Ayalon allows only 2000 amot more.
+  - Jerusalem: poskim dispute whether outlying neighbourhoods like Ramot are part of the city; building in southern
+    Ramot is changing it.
+  - An eruv as a wall: the Chazon Ish (O.C. 110:20) holds that only a protective city wall joins the city, not an eruv
+    or a light fence. Rav Shlomo Zalman Auerbach (Minchas Shlomo 2:59) holds that an eruv of tzuras hapesach does
+    join it, even across a gap of 141 amot.
+  - Shevet HaLevi 4:40 disagrees with Minchas Yitzchak 7:24 on the guard booth on the Williamsburg Bridge, but leaves the
+    decision to the city's rabbis.
+  - Gaps of more than 141 amot (it gives 67–81 m): roads, parks, waste land, a river. It says to ask a local rav.
+- **Elad to Petach Tikva** (Shoresh, R. Yaniv Chanya, 2007, https://www.shoresh.org.il/spages/shut/shut2867.htm):
+  forbidden, with "כמה וכמה תחומי שבת" between them. He measures the techum from about 30 m beyond the last house.
+
+**Not checked (Gemini's word only):**
+
+- Petach HaEruv (files.daf-yomi.com PDF): Jerusalem is several cities (Ramot, Ramat Shlomo). Bar Yochai is almost all
+  within Meron's techum. Ohr HaGanuz is more than 2000 amot from Meron, and how much of it falls inside depends on the
+  way of squaring.
+- Asif 111.pdf: Ramot and Har Nof are not joined to Jerusalem by a run of houses. Pisgat Ze'ev joined Neve Yaakov to
+  French Hill when it was settled in 5745.
+- din.org.il, 13 Oct 2020: Givat Ze'ev is beyond Ramot's techum. The page returned 403.
+- Mevaseret Zion's religious council: the techum is measured from the outermost houses.
+- The Asif article on Bnei Brak, Givat Shmuel and Kiryat Ono (see section 11).
+
 ---
 
 ## Tools
